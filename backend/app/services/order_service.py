@@ -48,8 +48,6 @@ class OrderService:
 
             order = self.order_repo.create(order_dict, items_data)
 
-            self._update_product_stock(items_data)
-
             self.db.commit()
             return OrderResponse.model_validate(order)
 
