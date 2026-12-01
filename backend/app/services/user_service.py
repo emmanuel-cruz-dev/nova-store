@@ -50,6 +50,7 @@ class UserService:
         role: Optional[UserRole] = None,
         search: Optional[str] = None,
         is_active: Optional[bool] = None,
+        has_orders: Optional[bool] = None,
         registered_since: Optional[str] = None
     ) -> Dict[str, Any]:
         if not has_admin_access(current_user):
@@ -61,6 +62,7 @@ class UserService:
         users, total = self.user_repo.get_all(
             skip=skip, limit=limit, role=role,
             search=search, is_active=is_active,
+            has_orders=has_orders,
             registered_since=registered_since
         )
 
