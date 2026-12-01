@@ -1,6 +1,6 @@
 from typing import List, Optional, Tuple
 from sqlalchemy.orm import Session
-from sqlalchemy import or_, func
+from sqlalchemy import or_, func, text, desc
 from datetime import datetime, timedelta, timezone
 
 from app.models.product import Product
@@ -150,11 +150,11 @@ class ProductRepository:
             self.db.query(
                 Product,
                 func.sum(OrderItem.quantity).label("total_sold"),
-                func.sum(OrderItem.quantity * OrderItem.price).label("revenue")
+                func.sum(OrderItem.quantity * OrderItem.product_price).label("revenue")
             )
             .join(OrderItem, Product.id == OrderItem.product_id)
             .group_by(Product.id)
-            .order_by(func.desc("total_sold"))
+            .order_by(desc("total_sold"))
             .limit(limit)
             .all()
         )
@@ -193,14 +193,15 @@ class ProductRepository:
 
     def update_stock_atomic(self, product_id: int, quantity_delta: int) -> bool:
         result = self.db.execute(
-            """
+            text("""
             UPDATE products
             SET stock = stock + :delta
             WHERE id = :product_id
             AND stock + :delta >= 0
             RETURNING id
-            """,
+            """),
             {"delta": quantity_delta, "product_id": product_id}
         )
+        row = result.fetchone()
         self.db.commit()
-        return result.rowcount > 0
+        return row is not None
