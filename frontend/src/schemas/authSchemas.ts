@@ -41,7 +41,7 @@ export const registerSchema = z
       .string()
       .trim()
       .min(1, { message: "La contraseña es requerida" })
-      .min(6, { message: "La contraseña debe tener al menos 6 caracteres" }),
+      .min(8, { message: "La contraseña debe tener al menos 8 caracteres" }),
     confirmPassword: z
       .string()
       .trim()
@@ -67,7 +67,7 @@ export const passwordSchema = z
       .string()
       .trim()
       .min(1, { message: "La nueva contraseña es requerida" })
-      .min(6, { message: "La contraseña debe tener al menos 6 caracteres" }),
+      .min(8, { message: "La contraseña debe tener al menos 8 caracteres" }),
     confirmPassword: z
       .string()
       .trim()
