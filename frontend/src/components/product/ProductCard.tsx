@@ -1,7 +1,7 @@
 import { MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { Card, Button, Row, Col } from "react-bootstrap";
-import { Heart, ShoppingCart, LogIn } from "lucide-react";
+import { Heart, ShoppingCart } from "lucide-react";
 import { useAuthStore, useFavoritesStore } from "../../stores";
 import { useProductCard } from "../../hooks";
 import { ProductCardSkeleton, CustomTooltip } from "../index";
@@ -109,7 +109,7 @@ function ProductCard(props: ProductCardProps) {
             </Card.Text>
           </Col>
           <Col>
-            {isAuthenticated ? (
+            {isAuthenticated && (
               <Button
                 variant="primary"
                 className="d-inline-flex justify-content-center align-items-center gap-2 w-100"
@@ -118,17 +118,6 @@ function ProductCard(props: ProductCardProps) {
                 <ShoppingCart size={20} />
                 Agregar
               </Button>
-            ) : (
-              <Link to="/login">
-                <Button
-                  variant="primary"
-                  className="d-inline-flex justify-content-center align-items-center gap-2 w-100"
-                  style={{ whiteSpace: "nowrap" }}
-                >
-                  <LogIn size={20} />
-                  Iniciar sesión
-                </Button>
-              </Link>
             )}
           </Col>
         </Row>
