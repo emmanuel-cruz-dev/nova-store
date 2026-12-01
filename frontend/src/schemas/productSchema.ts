@@ -6,13 +6,13 @@ export const productSchema = z.object({
     .string()
     .trim()
     .min(1, "El nombre es requerido")
-    .max(100, "El nombre no puede exceder 100 caracteres"),
+    .max(200, "El nombre no puede exceder 200 caracteres"),
 
   description: z
     .string()
-    .min(1, "La descripción es requerida")
-    .min(10, "La descripción no puede ser menor a 10 caracteres")
-    .max(300, "La descripción no puede exceder 300 caracteres"),
+    .max(500, "La descripción no puede exceder 500 caracteres")
+    .optional()
+    .or(z.literal("")),
 
   price: z
     .number({ message: "El precio debe ser un número" })
@@ -30,13 +30,19 @@ export const productSchema = z.object({
     .min(0, "El rating debe estar entre 0 y 5")
     .max(5, "El rating debe estar entre 0 y 5"),
 
-  brand: z.string().max(50, "La marca no puede exceder 50 caracteres"),
+  brand: z
+    .string()
+    .trim()
+    .min(1, "La marca es requerida")
+    .max(100, "La marca no puede exceder 100 caracteres"),
 
   category: z.string().min(1, "La categoría es requerida"),
 
   isActive: z.boolean(),
 
-  image: z.string().refine(isValidUrl, "Debe ser una URL válida"),
+  image: z
+    .string()
+    .refine((val) => val === "" || isValidUrl(val), "Debe ser una URL válida"),
 });
 
 export type ProductFormData = z.infer<typeof productSchema>;
