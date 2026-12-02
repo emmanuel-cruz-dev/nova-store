@@ -1,7 +1,7 @@
 # 🛍️ Nova Store - E-Commerce Platform
 
 <div align="center">
-  
+
 ![React](https://img.shields.io/badge/React-19-blue)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.128-green)
@@ -30,15 +30,18 @@
 ## 📋 Estado del proyecto
 
 ### ✅ Completado
+
 - **Frontend completo** en React 19 + TypeScript
 - **Backend RESTful API** con FastAPI + PostgreSQL
 - Sistema de autenticación JWT con roles jerárquicos
 - Base de datos con PostgreSQL + SQLAlchemy
+- **Categorías dinámicas** gestionables desde la API (reemplazan al enum hardcodeado)
 - Migraciones con Alembic
 - Deploy automatizado (Frontend: Vercel, Backend: Render, DB: Neon)
 - Documentación API interactiva (Swagger/ReDoc)
 
 ### 🚧 En desarrollo
+
 - Integración frontend-backend
 - Migración desde MockAPI al backend propio
 - Sistema de pagos
@@ -47,6 +50,7 @@
 ---
 
 ## 🗂 Estructura del proyecto
+
 ```
 nova-store/
 ├── README.md              # Este archivo
@@ -59,6 +63,7 @@ nova-store/
     │   ├── api/          # Endpoints REST
     │   ├── models/       # Modelos SQLAlchemy
     │   ├── schemas/      # Schemas Pydantic
+    │   ├── repositories/ # Acceso a datos
     │   ├── services/     # Lógica de negocio
     │   └── core/         # Config, seguridad, JWT
     ├── alembic/          # Migraciones
@@ -70,6 +75,7 @@ nova-store/
 ## 🚀 Inicio rápido
 
 ### Frontend
+
 ```bash
 cd frontend
 pnpm install
@@ -81,6 +87,7 @@ pnpm dev
 📖 **[Documentación completa del frontend →](./frontend/README.md)**
 
 ### Backend
+
 ```bash
 cd backend
 python -m venv venv
@@ -100,6 +107,7 @@ uvicorn app.main:app --reload
 ## ✨ Funcionalidades principales
 
 ### 🔐 Autenticación y seguridad
+
 - JWT tokens con expiración automática
 - Hashing seguro de contraseñas (bcrypt)
 - Refresh tokens para mantener sesión
@@ -108,21 +116,23 @@ uvicorn app.main:app --reload
 
 ### 👥 Sistema de roles
 
-| Rol           | Nivel | Capacidades                                              |
-| ------------- | ----- | -------------------------------------------------------- |
-| `customer`    | 1     | Compras, carrito, órdenes propias, gestión de perfil     |
-| `admin`       | 2     | Gestión de productos, customers, órdenes, dashboard      |
-| `super_admin` | 3     | Control total: gestión de admins, cambio de roles, stats |
+| Rol           | Nivel | Capacidades                                                     |
+| ------------- | ----- | --------------------------------------------------------------- |
+| `customer`    | 1     | Compras, carrito, órdenes propias, gestión de perfil            |
+| `admin`       | 2     | Gestión de productos, categorías, customers, órdenes, dashboard |
+| `super_admin` | 3     | Control total: gestión de admins, cambio de roles, stats        |
 
 ### 🛒 Para clientes (customers)
+
 - Registro y autenticación con validación robusta
-- Catálogo con búsqueda y filtros avanzados
+- Catálogo con búsqueda y filtros avanzados (incluido filtro por categoría)
 - Carrito de compras con persistencia
 - Proceso de checkout completo
 - Historial de órdenes con estados
 - Gestión de perfil y eliminación de cuenta
 
 ### 📊 Panel administrativo
+
 - **Dashboard con estadísticas en tiempo real:**
   - Ingresos totales y promedio por orden
   - Productos activos y alertas de stock
@@ -130,9 +140,14 @@ uvicorn app.main:app --reload
   - Total de usuarios por rol
 - **Gestión de productos:**
   - CRUD completo con validación
-  - Filtros: búsqueda, precio, stock, estado
+  - Filtros: búsqueda, precio, stock, estado, categoría
   - Control de stock en tiempo real
   - Activar/desactivar productos
+- **Gestión de categorías:**
+  - CRUD completo con slug único generado automáticamente
+  - Activar/desactivar (soft delete) o eliminar permanentemente si no tiene productos
+  - Conteo de productos por categoría
+  - Filtros: búsqueda, estado, orden
 - **Gestión de usuarios:**
   - Control jerárquico por roles
   - Filtros: nombre, email, rol, actividad, fecha
@@ -148,6 +163,7 @@ uvicorn app.main:app --reload
 ## 🧰 Stack tecnológico
 
 ### Frontend
+
 - **Core:** React 19, TypeScript, Vite
 - **State:** Zustand (global), SWR (server cache)
 - **Forms:** React Hook Form + Zod
@@ -157,6 +173,7 @@ uvicorn app.main:app --reload
 - **Deploy:** Vercel
 
 ### Backend
+
 - **Framework:** FastAPI 0.128
 - **ORM:** SQLAlchemy 2.0
 - **Database:** PostgreSQL 15+ (Neon serverless)
@@ -173,6 +190,7 @@ uvicorn app.main:app --reload
 El backend expone endpoints RESTful organizados por dominio:
 
 ### Autenticación (`/api/v1/auth`)
+
 - `POST /login` - Login con email/password
 - `POST /register` - Registro de nuevos usuarios
 - `POST /refresh` - Refrescar access token
@@ -180,19 +198,29 @@ El backend expone endpoints RESTful organizados por dominio:
 - `POST /logout` - Cerrar sesión
 
 ### Usuarios (`/api/v1/users`)
+
 - `GET /me` - Perfil del usuario
 - `PUT /me` - Actualizar perfil
 - `POST /me/change-password` - Cambiar contraseña
 - `DELETE /me` - Eliminar cuenta
 - **Admin:** CRUD completo, filtros, cambio de roles
 
+### Categorías (`/api/v1/categories`)
+
+- `GET /` - Listar categorías activas con paginación y `product_count` (público)
+- `GET /all` - Todas las categorías activas sin paginar (público, ideal para menús y filtros)
+- `GET /slug/{slug}` - Detalle de categoría por slug (público)
+- `GET /{id}` - Detalle de categoría por ID (público)
+- **Admin:** CRUD completo, listado con inactivas, desactivar/restaurar y borrado permanente (`?hard=true`)
+
 ### Productos (`/api/v1/products`)
-- `GET /` - Listar productos activos (público)
-- `GET /{id}` - Detalle de producto
-- `GET /categories/all` - Categorías disponibles
+
+- `GET /` - Listar productos activos, filtrable por `category_id` (público)
+- `GET /{id}` - Detalle de producto (incluye la categoría anidada)
 - **Admin:** CRUD completo, gestión de stock, filtros avanzados
 
 ### Órdenes (`/api/v1/orders`)
+
 - `POST /` - Crear orden (autenticado)
 - `POST /guest` - Crear orden como invitado
 - `GET /my-orders` - Mis órdenes
@@ -200,6 +228,7 @@ El backend expone endpoints RESTful organizados por dominio:
 - **Admin:** Todas las órdenes, cambio de estados, estadísticas
 
 ### Dashboard (`/api/v1/dashboard`)
+
 - `GET /statistics` - Estadísticas generales
 - `GET /top-products` - Productos más vendidos
 
@@ -212,22 +241,32 @@ El backend expone endpoints RESTful organizados por dominio:
 ### Esquema principal
 
 **Users** (usuarios del sistema)
+
 - Campos: id, email, first_name, last_name, password (hashed), role, avatar, created_at
 - Roles: customer, admin, super_admin
 
+**Categories** (categorías del catálogo)
+
+- Campos: id, name (único), slug (único), description, image, is_active, created_at, updated_at
+- Relación: una categoría tiene muchos productos (`ON DELETE RESTRICT`: no se puede borrar una categoría con productos)
+
 **Products** (productos del catálogo)
-- Campos: id, name, price, stock, category, brand, image, description, is_active, rating
+
+- Campos: id, name, price, stock, category_id (FK → categories), brand, image, description, is_active, rating
 - Stock levels: critical (<10), low (10-50), ok (51-100), high (>100)
 
 **Orders** (órdenes de compra)
+
 - Campos: id, user_id, status, total, shipping_info, created_at
 - Estados: pending, processing, completed, cancelled
 
 **OrderItems** (items de cada orden)
+
 - Relación many-to-many entre Orders y Products
 - Campos: order_id, product_id, quantity, price_at_purchase
 
 ### Migraciones
+
 ```bash
 # Crear migración
 alembic revision --autogenerate -m "descripción"
@@ -239,19 +278,21 @@ alembic upgrade head
 alembic downgrade -1
 ```
 
+> Las categorías pasaron de un enum hardcodeado a una tabla propia. La migración de datos conserva las categorías y los productos existentes. Más detalle en el [README del backend](./backend/README.md).
+
 ---
 
 ## 🔐 Seguridad implementada
 
-✅ Contraseñas hasheadas con bcrypt  
-✅ JWT tokens con expiración  
-✅ Refresh tokens para renovación  
-✅ Validación de permisos por rol  
-✅ CORS configurado correctamente  
-✅ SQL injection prevenido (ORM)  
-✅ Validación de entrada con Pydantic  
-✅ SSL/TLS en producción  
-✅ Variables de entorno para secretos  
+✅ Contraseñas hasheadas con bcrypt
+✅ JWT tokens con expiración
+✅ Refresh tokens para renovación
+✅ Validación de permisos por rol
+✅ CORS configurado correctamente
+✅ SQL injection prevenido (ORM)
+✅ Validación de entrada con Pydantic
+✅ SSL/TLS en producción
+✅ Variables de entorno para secretos
 ✅ Rate limiting (próximamente)
 
 ---
@@ -259,11 +300,13 @@ alembic downgrade -1
 ## 🚀 Deploy
 
 ### Frontend (Vercel)
+
 - Build automático desde `main` branch
 - Variables de entorno configuradas
 - Dominio custom disponible
 
 ### Backend (Render)
+
 - Deploy automático desde GitHub
 - Migraciones automáticas en cada deploy
 - Health checks configurados
@@ -271,6 +314,7 @@ alembic downgrade -1
 - **Start:** `gunicorn app.main:app --workers 2 --worker-class uvicorn.workers.UvicornWorker`
 
 ### Base de datos (Neon)
+
 - PostgreSQL serverless
 - Backups automáticos
 - Connection pooling
@@ -293,11 +337,14 @@ Después de ejecutar `python scripts/seed_db.py`:
 ## 🗺️ Roadmap
 
 ### Fase actual: Integración
+
 - [ ] Conectar frontend con backend propio
 - [ ] Migrar de MockAPI a FastAPI
+- [ ] Adaptar el frontend a las categorías dinámicas (`category_id` y categoría anidada)
 - [ ] Optimización de rendimiento
 
 ### Próximas funcionalidades
+
 - [ ] Sistema de reviews y ratings
 - [ ] Analytics avanzado
 
@@ -309,12 +356,6 @@ Después de ejecutar `python scripts/seed_db.py`:
 - **[Backend README](./backend/README.md)** - API, modelos, servicios, deploy
 - **[API Docs (Swagger)](https://nova-store-backend.onrender.com/docs)** - Documentación interactiva
 - **[API Docs (ReDoc)](https://nova-store-backend.onrender.com/redoc)** - Documentación alternativa
-
----
-
-## 🤝 Contribuciones
-
-Este es un proyecto personal en desarrollo activo. Sugerencias y feedback son bienvenidos vía issues o pull requests.
 
 ---
 
