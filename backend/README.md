@@ -20,6 +20,7 @@ Backend RESTful API para Nova Store que proporciona:
 - 👥 **Gestión de usuarios** con sistema jerárquico de permisos
 - 🛒 **Carrito y checkout** con validación de stock en tiempo real
 - 📦 **Gestión de productos** con filtros avanzados
+- 🗂️ **Gestión de categorías dinámicas** (CRUD completo, slugs, soft delete y conteo de productos)
 - 📋 **Sistema de órdenes** con estados y tracking
 - 📊 **Dashboard administrativo** con estadísticas y métricas
 - 🔍 **Filtros y paginación** en todos los endpoints
@@ -55,20 +56,24 @@ app/
 │   └── init_db.py            # Seed de datos iniciales
 ├── models/                   # Modelos SQLAlchemy (ORM)
 │   ├── user.py
+│   ├── category.py
 │   ├── product.py
 │   └── order.py
 ├── schemas/                  # Schemas Pydantic (DTOs)
 │   ├── user.py
+│   ├── category.py
 │   ├── product.py
 │   ├── order.py
 │   └── auth.py
 ├── repositories/             # Capa de acceso a datos
 │   ├── user_repository.py
+│   ├── category_repository.py
 │   ├── product_repository.py
 │   └── order_repository.py
 ├── services/                 # Lógica de negocio
 │   ├── auth_service.py
 │   ├── user_service.py
+│   ├── category_service.py
 │   ├── product_service.py
 │   ├── order_service.py
 │   └── dashboard_service.py
@@ -77,6 +82,7 @@ app/
 │       ├── router.py         # Router principal
 │       ├── auth.py
 │       ├── users.py
+│       ├── categories.py
 │       ├── products.py
 │       ├── orders.py
 │       └── dashboard.py
@@ -207,6 +213,8 @@ alembic revision --autogenerate -m "Descripción de los cambios"
 alembic upgrade head
 ```
 
+> **Importante**: todos los modelos (incluido `Category`) deben estar importados en `app/db/base.py` (o el módulo que usa `alembic/env.py`) para que Alembic los detecte.
+
 ---
 
 ## ⚙️ Variables de entorno
@@ -281,7 +289,6 @@ GET    /api/v1/auth/check       # Verificar estado de autenticación
 ```
 GET    /api/v1/users/me                  # Obtener perfil
 PUT    /api/v1/users/me                  # Actualizar perfil
-PATCH  /api/v1/users/me                  # Actualizar perfil parcialmente
 POST   /api/v1/users/me/change-password  # Cambiar contraseña
 DELETE /api/v1/users/me                  # Eliminar cuenta
 
@@ -290,19 +297,43 @@ GET    /api/v1/users                     # Listar usuarios (con filtros)
 POST   /api/v1/users                     # Crear usuario
 GET    /api/v1/users/{id}                # Obtener usuario
 PUT    /api/v1/users/{id}                # Actualizar usuario
-PATCH  /api/v1/users/{id}                # Actualizar usuario parcialmente
 DELETE /api/v1/users/{id}                # Eliminar/desactivar usuario
 POST   /api/v1/users/{id}/restore        # Restaurar usuario desactivado
 PATCH  /api/v1/users/{id}/role           # Cambiar rol (super_admin)
 GET    /api/v1/users/roles/all           # Obtener todos los roles disponibles
 ```
 
+#### Categorías
+
+```
+# Endpoints públicos
+GET    /api/v1/categories                # Listar categorías activas (paginado, con product_count)
+GET    /api/v1/categories/all            # Todas las categorías activas sin paginar (dropdowns/navegación)
+GET    /api/v1/categories/slug/{slug}    # Obtener categoría activa por slug
+GET    /api/v1/categories/{id}           # Obtener categoría activa por ID
+
+# Admin endpoints
+GET    /api/v1/categories/admin/all      # Listar todas las categorías (incluye inactivas)
+GET    /api/v1/categories/admin/{id}     # Obtener categoría (incluye inactivas)
+POST   /api/v1/categories                # Crear categoría
+PUT    /api/v1/categories/{id}           # Actualizar categoría
+DELETE /api/v1/categories/{id}           # Desactivar categoría (?hard=true para borrado permanente)
+POST   /api/v1/categories/{id}/restore   # Restaurar categoría desactivada
+```
+
+**Filtros del listado:** `page`, `limit`, `search` (nombre, slug o descripción), `sort_by` (`id`, `name`, `slug`, `created_at`), `sort_order` (`asc`, `desc`) y, en el endpoint admin, `is_active`.
+
+**Reglas de negocio:**
+
+- El `name` y el `slug` son únicos (sin distinguir mayúsculas/minúsculas).
+- Si no se envía `slug`, se genera automáticamente a partir del nombre (ej: `"Home & Garden"` → `home-garden`).
+- `DELETE` desactiva la categoría (soft delete). Con `?hard=true` se elimina de forma permanente, pero solo si no tiene productos asociados.
+
 #### Productos
 
 ```
 GET    /api/v1/products                        # Listar productos activos (con filtros)
 GET    /api/v1/products/{id}                   # Obtener producto activo
-GET    /api/v1/products/categories/all         # Obtener todas las categorías
 
 # Admin endpoints
 GET    /api/v1/products/admin/all              # Listar todos los productos (incluye inactivos)
@@ -313,8 +344,11 @@ DELETE /api/v1/products/{id}                   # Desactivar producto
 POST   /api/v1/products/{id}/restore           # Restaurar producto desactivado
 POST   /api/v1/products/{id}/stock             # Actualizar stock del producto
 GET    /api/v1/products/admin/stats/summary    # Obtener estadísticas de productos
-GET    /api/v1/products/admin/stats/categories # Obtener estadísticas por categoría
 ```
+
+**Filtros del listado:** `page`, `limit`, `category_id`, `search` (nombre, marca o descripción), `min_price`, `max_price`, `stock_level`, `sort_by` (`created_at`, `price`, `name`, `rating`) y `sort_order`.
+
+> **Cambio importante**: el filtro `category` (enum) fue reemplazado por `category_id`. Los endpoints `GET /products/categories/all` y `GET /products/admin/stats/categories` fueron eliminados: ahora se usan `GET /categories/all` y `GET /categories/admin/all` (este último incluye `product_count`).
 
 #### Órdenes
 
@@ -392,6 +426,22 @@ Authorization: Bearer <token>
 }
 ```
 
+### Category (Categoría)
+
+```python
+{
+  "id": int,
+  "name": str,               # único
+  "slug": str,               # único, URL-friendly
+  "description": str | None,
+  "image": str | None,
+  "is_active": bool,
+  "product_count": int,      # solo en los endpoints que lo incluyen
+  "created_at": datetime,
+  "updated_at": datetime | None
+}
+```
+
 ### Product (Producto)
 
 ```python
@@ -400,8 +450,14 @@ Authorization: Bearer <token>
   "name": str,
   "price": float,
   "stock": int,
-  "rating": int,
-  "category": str,
+  "rating": float,
+  "category_id": int,        # FK -> categories.id
+  "category": {              # objeto anidado en las respuestas
+    "id": int,
+    "name": str,
+    "slug": str,
+    "is_active": bool
+  },
   "brand": str,
   "is_active": bool,
   "image": str,
@@ -410,6 +466,8 @@ Authorization: Bearer <token>
   "created_at": datetime
 }
 ```
+
+> Al crear o actualizar un producto se envía `category_id`. La categoría debe existir y estar activa.
 
 ### Order (Orden)
 
@@ -424,6 +482,15 @@ Authorization: Bearer <token>
   "created_at": datetime
 }
 ```
+
+### Relaciones
+
+```
+Category 1 ──── N Product 1 ──── N OrderItem N ──── 1 Order N ──── 1 User
+```
+
+- `products.category_id` usa `ON DELETE RESTRICT`: no se puede borrar una categoría que tenga productos.
+- Desactivar una categoría (soft delete) no modifica sus productos.
 
 ---
 
@@ -446,6 +513,18 @@ alembic history
 alembic current
 ```
 
+### Migración de categorías (enum → tabla)
+
+Originalmente las categorías eran un enum hardcodeado (`ProductCategory`). Se migraron a una tabla propia mediante dos migraciones:
+
+1. **Creación de la tabla `categories`** (autogenerada).
+2. **Migración de datos** (escrita a mano), que:
+   - agrega `products.category_id` como nullable,
+   - siembra las categorías iniciales a partir de los valores del enum anterior,
+   - hace el backfill de `category_id` en los productos existentes,
+   - aplica `NOT NULL`, la FK y el índice,
+   - elimina la columna `category` y el tipo enum de PostgreSQL.
+
 ---
 
 ## 📊 Base de datos inicial
@@ -460,12 +539,16 @@ Al ejecutar `python scripts/seed_db.py`, se crean automáticamente:
 | manager@novastore.com | manager123  | admin       |
 | customer@example.com  | customer123 | customer    |
 
+### Categorías iniciales
+
+Electronics, Gaming, Clothing, Books, Home, Sports y Beauty.
+
 ### Productos de ejemplo
 
-Se crean 10 productos de muestra en diferentes categorías:
+Se crean 10 productos de muestra asociados a las categorías anteriores:
 
 - Electronics (iPhone, Samsung, MacBook, etc.)
-- Fashion (Nike, Levi's)
+- Clothing (Nike, Levi's)
 - Books (The Great Gatsby, Atomic Habits)
 - Home (Vitamix, Dyson)
 
@@ -544,18 +627,20 @@ ALLOWED_ORIGINS=https://tu-dominio.com
 
 ### Buenas prácticas implementadas
 
-✅ Arquitectura en capas separadas (Repository, Service, API)  
-✅ Validación con Pydantic schemas  
-✅ Gestión de errores consistente  
-✅ Paginación en todos los listados  
-✅ Filtros avanzados y búsqueda  
-✅ Sistema de roles jerárquico  
-✅ Tokens JWT con expiración  
-✅ Hashing seguro de contraseñas  
-✅ CORS configurado  
-✅ Logging estructurado  
-✅ Seed de datos iniciales  
-✅ Migraciones con Alembic  
+✅ Arquitectura en capas separadas (Repository, Service, API)
+✅ Validación con Pydantic schemas
+✅ Gestión de errores consistente
+✅ Paginación en todos los listados
+✅ Filtros avanzados y búsqueda
+✅ Categorías dinámicas con slugs únicos y soft delete
+✅ Integridad referencial entre productos y categorías
+✅ Sistema de roles jerárquico
+✅ Tokens JWT con expiración
+✅ Hashing seguro de contraseñas
+✅ CORS configurado
+✅ Logging estructurado
+✅ Seed de datos iniciales
+✅ Migraciones con Alembic
 ✅ Deploy automatizado con GitHub
 
 ### Seguridad
@@ -570,6 +655,9 @@ ALLOWED_ORIGINS=https://tu-dominio.com
 
 ### Mejoras recientes
 
+- ✨ Nuevo módulo de **categorías dinámicas** (CRUD, slugs, soft/hard delete, `product_count`)
+- ✨ Los productos ahora se relacionan con categorías mediante `category_id` (FK) en lugar de un enum hardcodeado
+- ✨ Las respuestas de productos incluyen la categoría anidada
 - ✨ Actualizado a FastAPI 0.128
 - ✨ Migrado a Psycopg 3 (driver PostgreSQL moderno)
 - ✨ Deploy automático en Render
@@ -605,9 +693,3 @@ Este proyecto es parte de un portafolio educativo.
 - **Frontend Repository**: [Nova Store Frontend](https://github.com/emmanuel-cruz-dev/nova-store/tree/main/frontend)
 - **API Docs (Producción)**: [https://nova-store-backend.onrender.com/docs](https://nova-store-backend.onrender.com/docs)
 - **Backend Deploy**: [https://nova-store-backend.onrender.com](https://nova-store-backend.onrender.com)
-
----
-
-## 📞 Soporte
-
-Para reportar problemas o sugerencias, crear un issue en el repositorio.
