@@ -15,16 +15,6 @@ class OrderStatus(str, Enum):
     CANCELLED = "cancelled"
 
 
-class ProductCategory(str, Enum):
-    ELECTRONICS = "electronics"
-    GAMING = "gaming"
-    CLOTHING = "clothing"
-    BOOKS = "books"
-    HOME = "home"
-    SPORTS = "sports"
-    BEAUTY = "beauty"
-
-
 class StockLevel(str, Enum):
     CRITICAL = "critical"
     LOW = "low"
@@ -37,6 +27,7 @@ class PaymentMethod(str, Enum):
     DEBIT_CARD = "debit_card"
     PAYPAL = "paypal"
     CASH_ON_DELIVERY = "cash_on_delivery"
+
 
 class PaymentStatus(str, Enum):
     PENDING = "pending"
