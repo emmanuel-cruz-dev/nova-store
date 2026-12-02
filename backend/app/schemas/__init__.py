@@ -11,6 +11,11 @@ from app.schemas.auth import (
     AuthUserResponse, LoginResponse, RegisterResponse
 )
 
+from app.schemas.category import (
+    CategoryBase, CategoryCreate, CategoryUpdate,
+    CategorySummary, CategoryResponse, CategoryWithProductCount
+)
+
 from app.schemas.product import (
     ProductBase, ProductCreate, ProductUpdate,
     ProductResponse, ProductWithSales
@@ -32,6 +37,9 @@ __all__ = [
     "ResetPasswordRequest", "ChangePasswordRequest",
     "TokenResponse", "RefreshTokenRequest",
     "AuthUserResponse", "LoginResponse", "RegisterResponse",
+
+    "CategoryBase", "CategoryCreate", "CategoryUpdate",
+    "CategorySummary", "CategoryResponse", "CategoryWithProductCount",
 
     "ProductBase", "ProductCreate", "ProductUpdate",
     "ProductResponse", "ProductWithSales",
