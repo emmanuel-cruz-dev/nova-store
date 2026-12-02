@@ -1,11 +1,12 @@
 from typing import List, Optional, Tuple
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from sqlalchemy import or_, func, text, desc
 from datetime import datetime, timedelta, timezone
 
 from app.models.product import Product
+from app.models.category import Category
 from app.models.order import OrderItem
-from app.utils.enums import ProductCategory, StockLevel
+from app.utils.enums import StockLevel
 
 
 class ProductRepository:
@@ -13,31 +14,44 @@ class ProductRepository:
         self.db = db
 
     def get_by_id(self, product_id: int) -> Optional[Product]:
-        return self.db.query(Product).filter(Product.id == product_id).first()
+        return (
+            self.db.query(Product)
+            .options(joinedload(Product.category))
+            .filter(Product.id == product_id)
+            .first()
+        )
 
     def get_by_ids(self, product_ids: List[int]) -> List[Product]:
-        return self.db.query(Product).filter(Product.id.in_(product_ids)).all()
+        return (
+            self.db.query(Product)
+            .options(joinedload(Product.category))
+            .filter(Product.id.in_(product_ids))
+            .all()
+        )
 
     def get_all(
         self,
         skip: int = 0,
         limit: int = 100,
-        category: Optional[ProductCategory] = None,
+        category_id: Optional[int] = None,
         search: Optional[str] = None,
         min_price: Optional[float] = None,
         max_price: Optional[float] = None,
         is_active: Optional[bool] = None,
         stock_level: Optional[StockLevel] = None,
         sort_by: str = "created_at",
-        sort_order: str = "desc"
+        sort_order: str = "desc",
     ) -> Tuple[List[Product], int]:
-        query = self.db.query(Product)
+        query = self.db.query(Product).options(joinedload(Product.category))
 
         if is_active is not None:
             query = query.filter(Product.is_active == is_active)
 
-        if category:
-            query = query.filter(Product.category == category)
+            if is_active:
+                query = query.join(Product.category).filter(Category.is_active == True)
+
+        if category_id is not None:
+            query = query.filter(Product.category_id == category_id)
 
         if search:
             search_pattern = f"%{search}%"
@@ -45,7 +59,7 @@ class ProductRepository:
                 or_(
                     Product.name.ilike(search_pattern),
                     Product.brand.ilike(search_pattern),
-                    Product.description.ilike(search_pattern)
+                    Product.description.ilike(search_pattern),
                 )
             )
 
@@ -119,38 +133,41 @@ class ProductRepository:
         self.db.refresh(product)
         return product
 
-
     def count_all(self) -> int:
         return self.db.query(Product).count()
 
     def count_active(self) -> int:
         return self.db.query(Product).filter(Product.is_active == True).count()
 
-    def count_by_category(self, category: ProductCategory) -> int:
-        return self.db.query(Product).filter(
-            Product.category == category,
-            Product.is_active == True
-        ).count()
+    def count_by_category(self, category_id: int) -> int:
+        return (
+            self.db.query(Product)
+            .filter(Product.category_id == category_id, Product.is_active == True)
+            .count()
+        )
 
     def count_low_stock(self, threshold: int = 10) -> int:
-        return self.db.query(Product).filter(
-            Product.stock <= threshold,
-            Product.stock > 0,
-            Product.is_active == True
-        ).count()
+        return (
+            self.db.query(Product)
+            .filter(
+                Product.stock <= threshold, Product.stock > 0, Product.is_active == True
+            )
+            .count()
+        )
 
     def count_out_of_stock(self) -> int:
-        return self.db.query(Product).filter(
-            Product.stock <= 0,
-            Product.is_active == True
-        ).count()
+        return (
+            self.db.query(Product)
+            .filter(Product.stock <= 0, Product.is_active == True)
+            .count()
+        )
 
     def get_top_selling(self, limit: int = 10) -> List[Tuple]:
         results = (
             self.db.query(
                 Product,
                 func.sum(OrderItem.quantity).label("total_sold"),
-                func.sum(OrderItem.quantity * OrderItem.product_price).label("revenue")
+                func.sum(OrderItem.quantity * OrderItem.product_price).label("revenue"),
             )
             .join(OrderItem, Product.id == OrderItem.product_id)
             .group_by(Product.id)
@@ -162,29 +179,27 @@ class ProductRepository:
 
     def get_new_arrivals(self, days: int = 30, limit: int = 10) -> List[Product]:
         cutoff_date = datetime.now(timezone.utc) - timedelta(days=days)
+
         return (
             self.db.query(Product)
-            .filter(
-                Product.created_at >= cutoff_date,
-                Product.is_active == True
-            )
+            .options(joinedload(Product.category))
+            .filter(Product.created_at >= cutoff_date, Product.is_active == True)
             .order_by(Product.created_at.desc())
             .limit(limit)
             .all()
         )
 
     def get_by_price_range(
-        self,
-        min_price: float,
-        max_price: float,
-        limit: int = 50
+        self, min_price: float, max_price: float, limit: int = 50
     ) -> List[Product]:
         return (
             self.db.query(Product)
+            .options(joinedload(Product.category))
             .filter(
                 Product.price >= min_price,
                 Product.price <= max_price,
-                Product.is_active == True
+                Product.is_active == True,
+                Product.category.has(Category.is_active == True),
             )
             .order_by(Product.price.asc())
             .limit(limit)
@@ -200,7 +215,7 @@ class ProductRepository:
             AND stock + :delta >= 0
             RETURNING id
             """),
-            {"delta": quantity_delta, "product_id": product_id}
+            {"delta": quantity_delta, "product_id": product_id},
         )
         row = result.fetchone()
         self.db.commit()
