@@ -3,13 +3,19 @@ from sqlalchemy.orm import Session
 from typing import Optional, Dict, Any
 
 from app.core.dependencies import (
-    get_db, get_current_user, get_current_admin,
-    get_current_super_admin
+    get_db,
+    get_current_user,
+    get_current_admin,
+    get_current_super_admin,
 )
 from app.services.user_service import UserService
 from app.schemas.user import (
-    UserResponse, UserUpdate, UserChangePassword,
-    UserDeleteAccount, UserUpdateRole, UserCreate
+    UserResponse,
+    UserUpdate,
+    UserChangePassword,
+    UserDeleteAccount,
+    UserUpdateRole,
+    UserCreate,
 )
 from app.models.user import User
 from app.utils.enums import UserRole
@@ -19,8 +25,7 @@ router = APIRouter(prefix="/users", tags=["Users"])
 
 @router.get("/me", response_model=UserResponse)
 def get_my_profile(
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db)
 ) -> UserResponse:
     """Get current user profile"""
     user_service = UserService(db)
@@ -31,20 +36,9 @@ def get_my_profile(
 def update_my_profile(
     update_data: UserUpdate,
     current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> UserResponse:
     """Update current user profile"""
-    user_service = UserService(db)
-    return user_service.update_profile(current_user, update_data)
-
-
-@router.patch("/me", response_model=UserResponse)
-def partial_update_my_profile(
-    update_data: UserUpdate,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
-) -> UserResponse:
-    """Partially update current user profile"""
     user_service = UserService(db)
     return user_service.update_profile(current_user, update_data)
 
@@ -53,7 +47,7 @@ def partial_update_my_profile(
 def change_password(
     password_data: UserChangePassword,
     current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
     """Change current user password"""
     user_service = UserService(db)
@@ -64,17 +58,14 @@ def change_password(
 def delete_my_account(
     delete_data: UserDeleteAccount,
     current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
     """Delete current user account"""
     user_service = UserService(db)
     return user_service.delete_account(current_user, delete_data)
 
 
-@router.get(
-    "",
-    dependencies=[Depends(get_current_admin)]
-)
+@router.get("", dependencies=[Depends(get_current_admin)])
 def get_all_users(
     page: int = Query(1, ge=1, description="Page number"),
     limit: int = Query(10, ge=1, le=100, description="Items per page"),
@@ -84,10 +75,10 @@ def get_all_users(
     has_orders: Optional[bool] = Query(None, description="Filter by order activity"),
     registered_since: Optional[str] = Query(
         None,
-        description="Filter by registration date: today, week, month, 3months, older"
+        description="Filter by registration date: today, week, month, 3months, older",
     ),
     current_user: User = Depends(get_current_admin),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
     """Get all users (admin only)"""
     user_service = UserService(db)
@@ -99,7 +90,7 @@ def get_all_users(
         search=search,
         is_active=is_active,
         has_orders=has_orders,
-        registered_since=registered_since
+        registered_since=registered_since,
     )
 
 
@@ -107,12 +98,12 @@ def get_all_users(
     "",
     response_model=UserResponse,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[Depends(get_current_admin)]
+    dependencies=[Depends(get_current_admin)],
 )
 def create_user(
     user_data: UserCreate,
     current_user: User = Depends(get_current_admin),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> UserResponse:
     """Create new user (admin only)"""
     user_service = UserService(db)
@@ -120,14 +111,12 @@ def create_user(
 
 
 @router.get(
-    "/{user_id}",
-    response_model=UserResponse,
-    dependencies=[Depends(get_current_admin)]
+    "/{user_id}", response_model=UserResponse, dependencies=[Depends(get_current_admin)]
 )
 def get_user(
     user_id: int = Path(..., ge=1, description="User ID"),
     current_user: User = Depends(get_current_admin),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> UserResponse:
     """Get user by ID (admin only)"""
     user_service = UserService(db)
@@ -135,15 +124,13 @@ def get_user(
 
 
 @router.put(
-    "/{user_id}",
-    response_model=UserResponse,
-    dependencies=[Depends(get_current_admin)]
+    "/{user_id}", response_model=UserResponse, dependencies=[Depends(get_current_admin)]
 )
 def update_user(
     user_id: int = Path(..., ge=1, description="User ID"),
     update_data: UserUpdate = Body(...),
     current_user: User = Depends(get_current_admin),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> UserResponse:
     """Update user (admin only)"""
     user_service = UserService(db)
@@ -151,31 +138,15 @@ def update_user(
 
 
 @router.patch(
-    "/{user_id}",
-    response_model=UserResponse,
-    dependencies=[Depends(get_current_admin)]
-)
-def partial_update_user(
-    user_id: int = Path(..., ge=1, description="User ID"),
-    update_data: Optional[UserUpdate] = None,
-    current_user: User = Depends(get_current_admin),
-    db: Session = Depends(get_db)
-) -> UserResponse:
-    """Partially update user (admin only)"""
-    user_service = UserService(db)
-    return user_service.update_user(user_id, update_data, current_user)
-
-
-@router.patch(
     "/{user_id}/role",
     response_model=UserResponse,
-    dependencies=[Depends(get_current_super_admin)]
+    dependencies=[Depends(get_current_super_admin)],
 )
 def update_user_role(
     user_id: int = Path(..., ge=1, description="User ID"),
     role_data: UserUpdateRole = Body(...),
     current_user: User = Depends(get_current_super_admin),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> UserResponse:
     """Update user role (super admin only)"""
     user_service = UserService(db)
@@ -185,12 +156,12 @@ def update_user_role(
 @router.delete(
     "/{user_id}",
     status_code=status.HTTP_200_OK,
-    dependencies=[Depends(get_current_admin)]
+    dependencies=[Depends(get_current_admin)],
 )
 def delete_user(
     user_id: int = Path(..., ge=1, description="User ID"),
     current_user: User = Depends(get_current_admin),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
     """Delete/deactivate user (admin only)"""
     user_service = UserService(db)
@@ -200,12 +171,12 @@ def delete_user(
 @router.post(
     "/{user_id}/restore",
     response_model=UserResponse,
-    dependencies=[Depends(get_current_admin)]
+    dependencies=[Depends(get_current_admin)],
 )
 def restore_user(
     user_id: int = Path(..., ge=1, description="User ID"),
     current_user: User = Depends(get_current_admin),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ) -> UserResponse:
     """Restore deactivated user (admin only)"""
     user_service = UserService(db)
