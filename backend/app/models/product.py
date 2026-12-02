@@ -1,9 +1,18 @@
-from sqlalchemy import Column, Integer, String, Float, Boolean, Text, DateTime, Enum as SQLEnum
+from sqlalchemy import (
+    Column,
+    Integer,
+    String,
+    Float,
+    Boolean,
+    Text,
+    DateTime,
+    ForeignKey,
+)
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
-from app.utils.enums import ProductCategory, StockLevel
+from app.utils.enums import StockLevel
 
 
 class Product(Base):
@@ -14,17 +23,22 @@ class Product(Base):
     price = Column(Float, nullable=False)
     stock = Column(Integer, default=0, nullable=False)
     rating = Column(Float, default=0.0)
-    category = Column(SQLEnum(ProductCategory), nullable=False, index=True)
+    category = relationship("Category", back_populates="products")
     brand = Column(String(100), nullable=False, index=True)
     is_active = Column(Boolean, default=True, nullable=False)
     image = Column(String(500), nullable=True)
     description = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(
-        DateTime(timezone=True),
-        server_default=func.now(),
-        onupdate=func.now()
-        )
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    category_id = Column(
+        Integer,
+        ForeignKey("categories.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True,
+    )
 
     order_items = relationship("OrderItem", back_populates="product")
 
