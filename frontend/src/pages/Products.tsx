@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Container, Row, Col, ListGroup, Button } from "react-bootstrap";
 import { motion, AnimatePresence } from "motion/react";
+
 import {
   useQueryHandler,
   useProductsByCategory,
@@ -14,8 +15,9 @@ import {
 import { categories } from "../data/categories";
 
 function Products() {
-  const { selectedCategory, handleCategoryClick } = useQueryHandler();
-  const { products, loading, error } = useProductsByCategory(selectedCategory);
+  const { selectedCategory_id, handleCategoryClick } = useQueryHandler();
+  const { products, loading, error } =
+    useProductsByCategory(selectedCategory_id);
   const {
     filteredProducts,
     paginatedProducts,
@@ -33,16 +35,22 @@ function Products() {
     handlePageChange,
   } = useProductsPublicFilter(products, 6);
 
-  const handleCategoryChange = (category: string) => {
-    handleCategoryClick(category);
+  const handleCategoryChange = (category_id: number | null) => {
+    handleCategoryClick(category_id!);
     clearFilters();
     setCurrentPage(1);
   };
 
-  const isEmptyStore = !loading && products.length === 0;
+  const isEmptyStore =
+    !loading && selectedCategory_id === null && products.length === 0;
+
+  const isEmptyCategory =
+    !loading && selectedCategory_id !== null && products.length === 0;
+
   const showNoResults =
     !loading && filteredProducts.length === 0 && hasActiveFilters;
-  const showPagination = filteredProducts.length;
+
+  const showPagination = filteredProducts.length > 0;
 
   return (
     <Container fluid style={{ maxWidth: "1280px" }}>
@@ -87,7 +95,7 @@ function Products() {
                     <ListGroup.Item
                       as="li"
                       action
-                      active={selectedCategory === category.id}
+                      active={selectedCategory_id === category.id}
                       onClick={() => handleCategoryChange(category.id)}
                       className="border-0 rounded mb-2 custom__text-muted"
                       style={{ cursor: "pointer" }}
@@ -114,7 +122,7 @@ function Products() {
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
             <h1 className="display-6 fw-semibold custom__text-primary">
-              {categories.find((category) => category.id === selectedCategory)
+              {categories.find((category) => category.id == selectedCategory_id)
                 ?.name || "Productos"}
             </h1>
           </motion.header>
@@ -162,6 +170,31 @@ function Products() {
                     Volver al inicio
                   </Button>
                 </Link>
+              </motion.section>
+            ) : isEmptyCategory ? (
+              <motion.section
+                key="empty-category"
+                className="text-center py-5"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4 }}
+              >
+                <h4 className="custom__text-muted mb-3">
+                  No hay productos para esta categoría
+                </h4>
+
+                <p className="custom__text-muted">
+                  No encontramos productos disponibles en la categoría
+                  seleccionada.
+                </p>
+
+                <Button
+                  variant="outline-primary"
+                  onClick={() => handleCategoryChange(null)}
+                >
+                  Ver todos los productos
+                </Button>
               </motion.section>
             ) : showNoResults ? (
               <motion.section
