@@ -1,7 +1,10 @@
 export const categories = [
-  { id: "all", name: "Todos los productos" },
-  { id: "tecnologia", name: "Tecnología" },
-  { id: "gaming", name: "Gaming" },
-  { id: "hombres", name: "Ropa de Hombre" },
-  { id: "mujeres", name: "Ropa de Mujer" },
+  { id: null, name: "Todos los productos" },
+  { id: 1, name: "Electrónica" },
+  { id: 2, name: "Gaming" },
+  { id: 3, name: "Indumentaria" },
+  { id: 4, name: "Libros" },
+  { id: 5, name: "Hogar" },
+  { id: 6, name: "Deportes" },
+  { id: 7, name: "Belleza" },
 ];
