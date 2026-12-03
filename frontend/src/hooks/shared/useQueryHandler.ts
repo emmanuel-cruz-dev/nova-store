@@ -1,25 +1,24 @@
-import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useCategorySelect } from "../user/useCategorySelect";
+
+const parseCategoryId = (value: string | null): number | null => {
+  if (value === null || value === "" || value === "null") return null;
+  const parsed = Number(value);
+  return Number.isNaN(parsed) ? null : parsed;
+};
 
 export const useQueryHandler = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const categoryParam = searchParams.get("category") || "all";
 
-  const { selectedCategory, handleCategorySelect } =
-    useCategorySelect(categoryParam);
+  const selectedCategory_id = parseCategoryId(searchParams.get("category_id"));
 
-  useEffect(() => {
-    if (categoryParam !== selectedCategory) {
-      handleCategorySelect(categoryParam)();
+  const handleCategoryClick = (category_id: number | null) => {
+    if (category_id === null) {
+      setSearchParams({});
+    } else {
+      setSearchParams({ category_id: String(category_id) });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categoryParam]);
-
-  const handleCategoryClick = (categoryId: string) => {
-    handleCategorySelect(categoryId)();
-    setSearchParams({ category: categoryId });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  return { selectedCategory, handleCategoryClick };
+  return { selectedCategory_id, handleCategoryClick };
 };
