@@ -101,9 +101,8 @@ const ProductDetailsCard = ({
                     loading="lazy"
                     style={{
                       height: "100%",
-                      objectFit: "contain",
-                      padding: "1.75rem 1rem",
-                      filter: "drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.5))",
+                      width: "100%",
+                      objectFit: "cover",
                     }}
                   />
                 </div>

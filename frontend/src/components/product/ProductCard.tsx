@@ -64,20 +64,19 @@ function ProductCard(props: ProductCardProps) {
         to={`/product/${id}`}
         className="text-decoration-none card__img-link"
         style={{
-          background: "linear-gradient(135deg, #f6f8fa, #dcecfb)",
+          overflow: "hidden",
         }}
         title="Ver más información"
       >
         <Card.Img
-          className="p-2 card__img"
+          className="card__img"
           variant="top"
           src={image}
           alt={name}
           loading="lazy"
           style={{
             height: "15rem",
-            objectFit: "contain",
-            filter: "drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.5))",
+            objectFit: "cover",
           }}
         />
       </Link>
