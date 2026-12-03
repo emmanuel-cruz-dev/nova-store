@@ -1,13 +1,14 @@
 import { Badge } from "react-bootstrap";
+
 import StarRating from "../shared/StarRating";
 import { ProductItemProps } from "../../types";
-import { formatPrice, priceInstallments, renderCategory } from "../../utils";
+import { formatPrice, priceInstallments } from "../../utils";
 
 const ProductInfoDisplay = ({ product }: ProductItemProps) => {
   return (
     <>
       <Badge bg="secondary" className="my-2 p-2">
-        {renderCategory(product.category)}
+        {product.category.name}
       </Badge>
       <h2 className="fw-bold mt-3">{product.name}</h2>
       <p className="text-muted">Marca: {product.brand}</p>
