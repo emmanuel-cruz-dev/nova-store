@@ -26,7 +26,7 @@ function Home() {
           <Categories
             eyebrow="Explorá por categoría"
             heading="Encontrá lo que estás buscando"
-            categories={["mujeres", "tecnologia", "gaming"]}
+            categories={["clothing", "electronics", "gaming"]}
           />
           <ProductSlideList
             eyebrow="Selección especial"
@@ -45,7 +45,7 @@ function Home() {
         <Categories
           eyebrow="Para cada estilo"
           heading="Productos para todos los gustos"
-          categories={["gaming", "hombres", "tecnologia"]}
+          categories={["gaming", "clothing", "electronics"]}
         />
       )}
 
