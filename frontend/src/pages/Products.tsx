@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Container, Row, Col, ListGroup, Button } from "react-bootstrap";
 import { motion, AnimatePresence } from "motion/react";
@@ -6,16 +7,17 @@ import {
   useQueryHandler,
   useProductsByCategory,
   useProductsPublicFilter,
+  useCategories,
 } from "../hooks";
 import {
   ProductsGallery,
   PaginationItem,
   PublicProductFilters,
 } from "../components";
-import { categories } from "../data/categories";
 
 function Products() {
   const { selectedCategory_id, handleCategoryClick } = useQueryHandler();
+  const { categories: apiCategories } = useCategories();
   const { products, loading, error } =
     useProductsByCategory(selectedCategory_id);
   const {
@@ -35,8 +37,16 @@ function Products() {
     handlePageChange,
   } = useProductsPublicFilter(products, 6);
 
+  const categories = useMemo(
+    () => [
+      { id: null as number | null, name: "Todos los productos" },
+      ...apiCategories,
+    ],
+    [apiCategories]
+  );
+
   const handleCategoryChange = (category_id: number | null) => {
-    handleCategoryClick(category_id!);
+    handleCategoryClick(category_id);
     clearFilters();
     setCurrentPage(1);
   };
@@ -122,8 +132,9 @@ function Products() {
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
             <h1 className="display-6 fw-semibold custom__text-primary">
-              {categories.find((category) => category.id == selectedCategory_id)
-                ?.name || "Productos"}
+              {categories.find(
+                (category) => category.id === selectedCategory_id
+              )?.name || "Productos"}
             </h1>
           </motion.header>
 
