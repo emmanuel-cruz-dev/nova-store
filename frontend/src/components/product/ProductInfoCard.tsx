@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Card, Button } from "react-bootstrap";
 import { ToastContainer, Bounce } from "react-toastify";
+import { LogIn } from "lucide-react";
+
 import { useAuthStore } from "../../stores";
 import { ProductInfoDisplay, ProductQuantitySelector } from "../index";
 import { useProductCard, useProductQuantity } from "../../hooks";
@@ -14,7 +16,7 @@ const ProductInfoCard = ({ product }: ProductItemProps) => {
     name: product.name || "",
     brand: product.brand || "",
     price: product.price || 0,
-    category: product.category || "",
+    category_id: product.category_id || 0,
     description: product.description || "",
     image: product.image || "",
   });
@@ -45,7 +47,11 @@ const ProductInfoCard = ({ product }: ProductItemProps) => {
           />
         ) : (
           <Link to="/login">
-            <Button variant="primary" className="w-100 py-2">
+            <Button
+              variant="primary"
+              className="d-inline-flex justify-content-center align-items-center gap-2 w-100"
+            >
+              <LogIn size={20} />
               Inicia sesión para añadir al carrito
             </Button>
           </Link>
