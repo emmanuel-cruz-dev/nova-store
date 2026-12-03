@@ -12,7 +12,7 @@ export const bannerSlides: BannerSlide[] = [
     description:
       "Smartphones Samsung con cámaras avanzadas, alto rendimiento y diseño premium. Elegí el modelo que va con tu día a día.",
     buttonText: "Ver destacados",
-    buttonLink: "/products?category=tecnologia",
+    buttonLink: "/products?category_id=1",
     imagePosition: "right",
   },
   {
@@ -21,7 +21,7 @@ export const bannerSlides: BannerSlide[] = [
     description:
       "Periféricos y accesorios pensados para gamers. Más precisión, mejor rendimiento y máxima inmersión.",
     buttonText: "Explorar gaming",
-    buttonLink: "/products?category=gaming",
+    buttonLink: "/products?category_id=2",
     imagePosition: "left",
   },
   {
@@ -39,16 +39,16 @@ export const bannerSlides: BannerSlide[] = [
     description:
       "Celulares y accesorios pensados para acompañarte en cada momento, con calidad y rendimiento garantizados.",
     buttonText: "Descubrir tecnología",
-    buttonLink: "/products?category=tecnologia",
+    buttonLink: "/products?category_id=1",
     imagePosition: "right",
   },
   {
     image: BannerImg5,
     title: "Estilo que se nota",
     description:
-      "Moda masculina con diseños actuales, cómodos y versátiles para cualquier ocasión.",
-    buttonText: "Ver moda masculina",
-    buttonLink: "/products?category=hombres",
+      "Moda con diseños actuales, cómodos y versátiles para cualquier ocasión.",
+    buttonText: "Ver indumentaria",
+    buttonLink: "/products?category_id=3",
     imagePosition: "right",
   },
 ];
