@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Container, Row, Col, Card } from "react-bootstrap";
 import { motion } from "motion/react";
+
 import HomeSectionHeader from "./HomeSectionHeader";
 import { categoryData } from "../../data/categoryData";
 import { getColSize } from "../../utils/helpers/common";
@@ -46,7 +47,7 @@ function Categories({
                   transition={{ delay: index * 0.1, duration: 0.5 }}
                 >
                   <Link
-                    to={`/products?category=${category.id}`}
+                    to={`/products?category_id=${category.id}`}
                     style={{ textDecoration: "none" }}
                   >
                     <Card
