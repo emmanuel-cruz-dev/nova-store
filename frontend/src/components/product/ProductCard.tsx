@@ -17,7 +17,7 @@ function ProductCard(props: ProductCardProps) {
     name = "",
     brand = "",
     price = 0,
-    category = "",
+    category_id = 0,
     description = "",
     image = "",
   } = props;
@@ -26,7 +26,7 @@ function ProductCard(props: ProductCardProps) {
     name,
     brand,
     price,
-    category,
+    category_id,
     description,
     image,
   });
