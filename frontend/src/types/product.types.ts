@@ -4,29 +4,43 @@ import { ValidationErrors } from "./common.types";
 import { ProductFormData } from "../schemas/productSchema";
 import { ApiError } from "./user.types";
 
+export interface Category {
+  id: number;
+  name: string;
+  slug: string;
+  is_active: boolean;
+}
+
 export interface Product {
   id: number;
   name: string;
   brand: string;
   price: number;
-  category: string;
+  category_id: number;
+  category: Category;
   description: string;
   image: string;
   stock: number;
+  stock_level: "critical" | "low" | "ok" | "high";
   rating: number;
-  isActive: boolean;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
 }
 
 export type ProductToAdd = Pick<
   Product,
-  "id" | "name" | "brand" | "price" | "category" | "description" | "image"
+  "id" | "name" | "brand" | "price" | "category_id" | "description" | "image"
 >;
 
 export interface ProductCardProps extends Partial<Product> {
   isLoading?: boolean;
 }
 
-export type CreateProductDTO = Omit<Product, "id">;
+export type CreateProductDTO = Omit<
+  Product,
+  "id" | "category" | "stock_level" | "created_at" | "updated_at"
+> & {};
 
 export interface CategoriesProps {
   eyebrow: string;
@@ -36,7 +50,7 @@ export interface CategoriesProps {
 }
 
 export interface CategoryDataProps {
-  id: string;
+  id: number;
   name: string;
   image: string;
 }
