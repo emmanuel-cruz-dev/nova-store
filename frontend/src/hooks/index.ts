@@ -43,3 +43,5 @@ export { useUsersTable } from "./user/useUsersTable";
 export { useAccountDeletion } from "./user/useAccountDeletion";
 export { useUsersFilter } from "./user/useUsersFilter";
 export { useBulkUserActions } from "./user/useBulkUserActions";
+
+export { useCategories } from "./categories/useCategories";
