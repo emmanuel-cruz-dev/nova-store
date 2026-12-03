@@ -1,7 +1,7 @@
 import { useState } from "react";
-import useSWR from "swr";
-import { mutate } from "swr";
+import useSWR, { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
+
 import { productService } from "../../api";
 import {
   CreateProductDTO,
@@ -47,10 +47,10 @@ export const useProducts = (
   };
 };
 
-export const useProductById = (id: number) => {
+export const useProductById = (id: number, isAdmin = false) => {
   const { data, error, isLoading } = useSWR(
-    id ? ["product", id] : null,
-    () => productService.getProductById(id),
+    id ? ["product", id, isAdmin] : null,
+    () => productService.getProductById(id, isAdmin),
     {
       revalidateOnFocus: false,
     }
@@ -78,11 +78,12 @@ export const useActiveProducts = () => {
     error,
   };
 };
-
-export const useProductsByCategory = (category: string) => {
+export const useProductsByCategory = (
+  category_id: number | null | undefined
+) => {
   const { data, error, isLoading } = useSWR(
-    category ? ["productsByCategory", category] : null,
-    () => productService.getProductsByCategory(category),
+    category_id === undefined ? null : ["productsByCategory", category_id],
+    () => productService.getProductsByCategory(category_id ?? null),
     {
       revalidateOnFocus: false,
     }
@@ -130,7 +131,8 @@ export const useUpdateProduct = () => {
       }: { arg: { productId: number; formData: CreateProductDTO } }
     ) => {
       const result = await productService.updateProduct(productId, formData);
-      mutate(["product", productId]);
+      mutate(["product", productId, false]);
+      mutate(["product", productId, true]);
       mutate((key) => Array.isArray(key) && key[0] === "products");
       return result;
     }
