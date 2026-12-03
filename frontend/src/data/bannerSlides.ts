@@ -46,9 +46,9 @@ export const bannerSlides: BannerSlide[] = [
     image: BannerImg5,
     title: "Estilo que se nota",
     description:
-      "Moda con diseños actuales, cómodos y versátiles para cualquier ocasión.",
-    buttonText: "Ver indumentaria",
-    buttonLink: "/products?category_id=3",
+      "Moda masculina con diseños actuales, cómodos y versátiles para cualquier ocasión.",
+    buttonText: "Ver indumentaria masculina",
+    buttonLink: "/products?category_id=7",
     imagePosition: "right",
   },
 ];
