@@ -1,8 +1,23 @@
 import { create } from "zustand";
 import { toast } from "react-toastify";
 import { mutate } from "swr";
-import { orderService } from "../api";
-import { CheckoutState, CreateOrderDTO, OrderItem } from "../types";
+
+import { getApiErrorDetail, orderService } from "../api";
+import {
+  CheckoutPayload,
+  CheckoutState,
+  CreateOrderDTO,
+  OrderItem,
+} from "../types";
+
+export const calculateOrderShipping = (itemsCount: number): number => {
+  if (itemsCount <= 0) return 0;
+  return Number((5.99 + 0.99 * itemsCount).toFixed(2));
+};
+
+export const calculateOrderTax = (subtotal: number): number => {
+  return Number((subtotal * 0.1).toFixed(2));
+};
 
 export const useCheckoutStore = create<CheckoutState>((set) => ({
   showModal: false,
@@ -13,9 +28,11 @@ export const useCheckoutStore = create<CheckoutState>((set) => ({
 
   setOrderData: (data) => set({ orderData: data }),
 
-  calculateTotal: (cartTotal: number) => {
-    const shipping = cartTotal > 100000 ? 0 : 5000;
-    return cartTotal + shipping;
+  calculateTotal: (cartTotal: number, itemsCount = 1) => {
+    if (cartTotal <= 0) return 0;
+    const shipping = calculateOrderShipping(itemsCount);
+    const tax = calculateOrderTax(cartTotal);
+    return Number((cartTotal + shipping + tax).toFixed(2));
   },
 
   handleCheckout: async (
@@ -23,7 +40,8 @@ export const useCheckoutStore = create<CheckoutState>((set) => ({
     cart,
     getCartTotal,
     getCartItemsCount,
-    handleClearCart
+    handleClearCart,
+    checkoutDetails?: CheckoutPayload
   ) => {
     if (!userId) {
       toast.error("Debes iniciar sesión para realizar una compra");
@@ -35,12 +53,19 @@ export const useCheckoutStore = create<CheckoutState>((set) => ({
       return;
     }
 
+    if (!checkoutDetails?.shippingInfo) {
+      toast.error("Completa los datos de envío para continuar");
+      return;
+    }
+
     set({ isProcessing: true });
 
     try {
       const subtotal = getCartTotal();
-      const shipping = subtotal > 100000 ? 0 : 5000;
-      const total = subtotal + shipping;
+      const itemsCount = getCartItemsCount();
+      const shipping = calculateOrderShipping(itemsCount);
+      const tax = calculateOrderTax(subtotal);
+      const estimatedTotal = Number((subtotal + shipping + tax).toFixed(2));
 
       const orderItems: OrderItem[] = cart.map((item) => ({
         productId: item.id,
@@ -55,19 +80,27 @@ export const useCheckoutStore = create<CheckoutState>((set) => ({
         items: orderItems,
         subtotal,
         shipping,
-        total,
+        total: estimatedTotal,
         status: "pending",
+        shippingInfo: checkoutDetails.shippingInfo,
+        paymentMethod: checkoutDetails.paymentMethod,
+        notes: checkoutDetails.notes,
       };
 
       const newOrderResponse = await orderService.createOrder(newOrder);
 
-      await mutate(["orders", userId]);
+      await Promise.all([
+        mutate(["orders", userId]),
+        mutate("activeProducts"),
+        mutate((key) => Array.isArray(key) && key[0] === "products"),
+        mutate((key) => Array.isArray(key) && key[0] === "productsByCategory"),
+      ]);
 
       set({
         orderData: {
-          total,
-          orderId: newOrderResponse.id,
-          itemsCount: getCartItemsCount(),
+          total: newOrderResponse.total,
+          orderId: String(newOrderResponse.id),
+          itemsCount,
         },
         showModal: true,
       });
@@ -75,7 +108,13 @@ export const useCheckoutStore = create<CheckoutState>((set) => ({
       handleClearCart();
     } catch (error) {
       console.error("Error al procesar la orden:", error);
-      toast.error("Hubo un error al procesar tu orden. Intenta nuevamente.");
+      toast.error(
+        getApiErrorDetail(
+          error,
+          "Hubo un error al procesar tu orden. Intenta nuevamente."
+        )
+      );
+      throw error;
     } finally {
       set({ isProcessing: false });
     }
