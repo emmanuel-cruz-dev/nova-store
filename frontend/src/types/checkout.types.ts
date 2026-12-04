@@ -1,4 +1,11 @@
 import { OrderData, CartItem } from "./cart.types";
+import { PaymentMethod, ShippingInfo } from "./order.types";
+
+export interface CheckoutPayload {
+  shippingInfo: ShippingInfo;
+  paymentMethod: PaymentMethod;
+  notes?: string;
+}
 
 export interface CheckoutState {
   showModal: boolean;
@@ -12,8 +19,9 @@ export interface CheckoutState {
     cart: CartItem[],
     getCartTotal: () => number,
     getCartItemsCount: () => number,
-    handleClearCart: () => void
+    handleClearCart: () => void,
+    checkoutDetails?: CheckoutPayload
   ) => Promise<void>;
   handleCloseModal: () => void;
-  calculateTotal: (cartTotal: number) => number;
+  calculateTotal: (cartTotal: number, itemsCount?: number) => number;
 }
