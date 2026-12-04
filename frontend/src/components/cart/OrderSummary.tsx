@@ -1,26 +1,55 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, Button, Col, Spinner } from "react-bootstrap";
 import { motion } from "motion/react";
 import { ArrowLeft } from "lucide-react";
+import { toast } from "react-toastify";
+
 import { useAuthStore, useCheckoutStore } from "../../stores";
+import {
+  calculateOrderShipping,
+  calculateOrderTax,
+} from "../../stores/checkoutStore";
 import { useCart } from "../../hooks";
-import { CheckoutModal } from "..";
+import ShippingCheckoutModal from "../modals/ShippingCheckoutModal";
 import { formatPrice } from "../../utils";
+import { CheckoutPayload } from "../../types";
 
 function OrderSummary() {
   const { user } = useAuthStore();
   const { cart, getCartTotal, getCartItemsCount, handleClearCart } = useCart();
   const { isProcessing, calculateTotal, handleCheckout } = useCheckoutStore();
+  const [showShippingModal, setShowShippingModal] = useState(false);
 
-  const onCheckout = () => {
+  const subtotal = getCartTotal();
+  const itemsCount = getCartItemsCount();
+  const shipping = calculateOrderShipping(itemsCount);
+  const tax = calculateOrderTax(subtotal);
+  const estimatedTotal = calculateTotal(subtotal, itemsCount);
+
+  const onOpenCheckout = () => {
+    if (!user?.id) {
+      toast.error("Debes iniciar sesión para realizar una compra");
+      return;
+    }
+    setShowShippingModal(true);
+  };
+
+  const onConfirmCheckout = async (payload: CheckoutPayload) => {
     if (!user?.id) return;
-    handleCheckout(
-      user.id,
-      cart,
-      getCartTotal,
-      getCartItemsCount,
-      handleClearCart
-    );
+    try {
+      await handleCheckout(
+        user.id,
+        cart,
+        getCartTotal,
+        getCartItemsCount,
+        handleClearCart,
+        payload
+      );
+      setShowShippingModal(false);
+    } catch {
+      console.error("Ocurrió un error");
+    }
   };
 
   return (
@@ -46,42 +75,32 @@ function OrderSummary() {
 
               <ul className="d-flex justify-content-between mb-2 list-unstyled">
                 <li className="custom__text-muted">Subtotal</li>
-                <li className="fw-semibold">${formatPrice(getCartTotal())}</li>
+                <li className="fw-semibold">${formatPrice(subtotal)}</li>
               </ul>
 
               <ul className="d-flex justify-content-between mb-2 list-unstyled">
                 <li className="custom__text-muted">Envío</li>
-                <li className="fw-semibold">
-                  {getCartTotal() > 100000 ? (
-                    <span className="custom__text-success">Gratis</span>
-                  ) : (
-                    "$5,000"
-                  )}
-                </li>
+                <li className="fw-semibold">${formatPrice(shipping)}</li>
               </ul>
 
-              {getCartTotal() > 0 && getCartTotal() < 100000 && (
-                <small
-                  className="custom__text-muted"
-                  style={{ fontSize: "0.8rem" }}
-                >
-                  Envío gratis a partir de $100,000
-                </small>
-              )}
+              <ul className="d-flex justify-content-between mb-2 list-unstyled">
+                <li className="custom__text-muted">Impuestos (10%)</li>
+                <li className="fw-semibold">${formatPrice(tax)}</li>
+              </ul>
 
               <hr />
 
               <ul className="d-flex justify-content-between mb-4 list-unstyled">
                 <li className="fw-bold fs-5">Total</li>
                 <li className="fw-bold fs-5 custom__text-primary">
-                  {formatPrice(calculateTotal(getCartTotal()))}
+                  ${formatPrice(estimatedTotal)}
                 </li>
               </ul>
 
               <Button
                 variant="primary"
                 className="w-100 mb-3"
-                onClick={onCheckout}
+                onClick={onOpenCheckout}
                 disabled={cart.length === 0 || isProcessing}
               >
                 {isProcessing ? (
@@ -116,7 +135,13 @@ function OrderSummary() {
         </motion.div>
       </Col>
 
-      <CheckoutModal />
+      <ShippingCheckoutModal
+        show={showShippingModal}
+        onHide={() => setShowShippingModal(false)}
+        user={user}
+        isProcessing={isProcessing}
+        onConfirm={onConfirmCheckout}
+      />
     </>
   );
 }
