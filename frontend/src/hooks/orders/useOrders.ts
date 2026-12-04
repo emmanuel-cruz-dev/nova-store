@@ -1,6 +1,6 @@
-import useSWR from "swr";
-import { mutate } from "swr";
+import useSWR, { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
+
 import { orderService } from "../../api";
 import { Order, CreateOrderDTO, ErrorType } from "../../types";
 
@@ -12,7 +12,7 @@ export const useOrders = (userId: number) => {
     mutate: mutateOrders,
   } = useSWR<Order[], ErrorType>(
     userId ? ["orders", userId] : null,
-    () => orderService.getUserOrders(userId),
+    () => orderService.getUserOrders(),
     {
       revalidateOnFocus: false,
     }
@@ -29,7 +29,7 @@ export const useOrders = (userId: number) => {
 export const useOrderById = (userId: number, orderId: string) => {
   const { data, error, isLoading } = useSWR<Order | null, ErrorType>(
     userId && orderId ? ["order", userId, orderId] : null,
-    () => orderService.getOrderById(userId, orderId) as Promise<Order | null>,
+    () => orderService.getOrderById(orderId) as Promise<Order | null>,
     {
       revalidateOnFocus: false,
     }
@@ -87,7 +87,7 @@ export const useCreateOrder = () => {
 
 export const useDeleteOrder = () => {
   const { trigger, isMutating, error } = useSWRMutation<
-    Order[],
+    Order,
     ErrorType,
     string,
     { userId: number; orderId: string }
@@ -97,7 +97,7 @@ export const useDeleteOrder = () => {
       _,
       { arg: { userId, orderId } }: { arg: { userId: number; orderId: string } }
     ) => {
-      const result = await orderService.deleteOrder(userId, orderId);
+      const result = await orderService.deleteOrder(orderId);
       await mutate(["orders", userId]);
       return result;
     }
@@ -118,12 +118,8 @@ export const useUpdateOrderStatus = () => {
     string,
     { userId: number; orderId: string; status: Order["status"] }
   >("updateOrderStatus", async (_, { arg }) => {
-    const { userId, orderId, status } = arg;
-    const result = await orderService.updateOrderStatus(
-      userId,
-      orderId,
-      status
-    );
+    const { orderId, status } = arg;
+    const result = await orderService.updateOrderStatus(orderId, status);
 
     if (!result) {
       throw new Error("Order not found");
