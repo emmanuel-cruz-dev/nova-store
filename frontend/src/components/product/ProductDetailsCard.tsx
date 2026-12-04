@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Container, Card, Row, Col, Button } from "react-bootstrap";
 import { motion } from "motion/react";
 import { ArrowLeft, Heart } from "lucide-react";
+
 import { useAuthStore, useFavoritesStore } from "../../stores";
 import {
   ProductDetailsCardSkeleton,
@@ -60,14 +61,7 @@ const ProductDetailsCard = ({
           >
             <Card className="shadow-sm border-0 mb-3">
               <Card.Body>
-                <div
-                  className="relative rounded d-flex align-items-center justify-content-center m-0"
-                  style={{
-                    height: "320px",
-                    overflow: "hidden",
-                    background: "linear-gradient(135deg, #f6f8fa, #dcecfb)",
-                  }}
-                >
+                <div className="position-relative rounded d-flex align-items-center justify-content-center">
                   {isAuthenticated && (
                     <CustomTooltip
                       text={
@@ -79,13 +73,13 @@ const ProductDetailsCard = ({
                       <Button
                         variant="light"
                         onClick={() => toggleFavorite(product)}
-                        className="position-absolute top-0 end-0 m-4 d-flex align-items-center justify-content-center rounded-circle"
-                        style={{
-                          width: "42px",
-                          height: "42px",
-                          padding: "0",
-                        }}
-                        aria-label="Añadir a favoritos"
+                        className="position-absolute top-0 end-0 m-3 d-flex align-items-center justify-content-center rounded-circle p-0"
+                        style={{ width: "42px", height: "42px", zIndex: 1 }}
+                        aria-label={
+                          isFavorite(product.id)
+                            ? "Eliminar de favoritos"
+                            : "Añadir a favoritos"
+                        }
                       >
                         <Heart
                           fill={isFavorite(product.id) ? "black" : "none"}
@@ -100,9 +94,12 @@ const ProductDetailsCard = ({
                     className="rounded"
                     loading="lazy"
                     style={{
-                      height: "100%",
-                      width: "100%",
-                      objectFit: "cover",
+                      display: "block",
+                      maxWidth: "100%",
+                      maxHeight: "500px",
+                      width: "auto",
+                      height: "auto",
+                      objectFit: "contain",
                     }}
                   />
                 </div>
