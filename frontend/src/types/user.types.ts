@@ -3,6 +3,7 @@ import {
   UseFormHandleSubmit,
   FieldErrors,
 } from "react-hook-form";
+
 import { AccountDeletionFormData } from "../schemas/accountDeletionSchema";
 import { MenuItem } from "./common.types";
 import { Order } from "./order.types";
@@ -12,10 +13,12 @@ export interface User {
   firstName: string;
   lastName: string;
   email: string;
-  password: string;
+  password?: string;
   role?: UserRole;
   avatar?: string;
   createdAt?: string;
+  isActive?: boolean;
+  orderCount?: number;
   orders?: Order[];
 }
 
@@ -31,11 +34,13 @@ export interface UserData extends Pick<User, UserDataKeys> {
 }
 
 export interface UserResponse {
-  data?: {
-    users?: User[];
-    total?: number;
-    totalPages?: number;
-  };
+  data?:
+    | SafeUser[]
+    | {
+        users?: User[];
+        total?: number;
+        totalPages?: number;
+      };
   total?: number;
 }
 
@@ -59,8 +64,10 @@ export type PasswordDataKeys = `${PasswordFieldType}Password`;
 
 export type ApiError = Error & {
   response?: {
+    status?: number;
     data?: {
       message?: string;
+      detail?: string | Array<{ msg?: string }>;
     };
   };
 };
