@@ -1,6 +1,7 @@
 import { Spinner, Badge, Card, Form, Accordion } from "react-bootstrap";
 import { Bounce, ToastContainer } from "react-toastify";
 import { Calendar, User, Mail, Clipboard } from "lucide-react";
+
 import { useAdminOrders } from "../../hooks/orders/useAdminOrders";
 import {
   EmptySection,
@@ -56,7 +57,11 @@ function AdminOrdersTable() {
           showButton={false}
         />
       ) : (
-        <Accordion alwaysOpen={false} className="d-flex flex-column gap-3">
+        <Accordion
+          alwaysOpen={false}
+          className="d-flex flex-column gap-3 border-0"
+          style={{ boxShadow: "none", overflow: "visible" }}
+        >
           {orders.map((order, index) => (
             <Accordion.Item
               eventKey={String(index)}
@@ -80,11 +85,11 @@ function AdminOrdersTable() {
                         </li>
                         <li className="d-flex align-items-center gap-1">
                           <User size={14} />
-                          {order.userName}
+                          {order.userName || "Cliente"}
                         </li>
                         <li className="d-flex align-items-center gap-1">
                           <Mail size={14} />
-                          {order.userEmail}
+                          {order.userEmail || "Sin email"}
                         </li>
                       </ul>
                     </div>
@@ -125,6 +130,7 @@ function AdminOrdersTable() {
                           >
                             <option value="pending">Pendiente</option>
                             <option value="processing">Procesando</option>
+                            <option value="shipped">Enviada</option>
                             <option value="completed">Completada</option>
                             <option value="cancelled">Cancelada</option>
                           </Form.Select>
@@ -135,6 +141,23 @@ function AdminOrdersTable() {
                 </Accordion.Header>
 
                 <Accordion.Body>
+                  {order.notes?.trim() && (
+                    <div className="mb-4">
+                      <h6 className="custom__text-muted mb-2">
+                        Nota del cliente:
+                      </h6>
+
+                      <div
+                        className="p-3 rounded border"
+                        style={{
+                          backgroundColor: "#f0f0f0",
+                        }}
+                      >
+                        <p className="mb-0 text-break">{order.notes}</p>
+                      </div>
+                    </div>
+                  )}
+
                   <h6 className="custom__text-muted mb-3">
                     Productos ({order.items.length})
                   </h6>
@@ -144,6 +167,8 @@ function AdminOrdersTable() {
                   <OrderTableSummary
                     subtotal={order.subtotal}
                     shipping={order.shipping}
+                    tax={order.tax}
+                    total={order.total}
                   />
                 </Accordion.Body>
               </Card>
