@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Row, Col, Button, Badge } from "react-bootstrap";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
+
 import { useCart } from "../../hooks";
 import { CartItemProps } from "../../types";
 import { formatPrice } from "../../utils";
@@ -31,12 +32,11 @@ const CartItem = ({ product, index }: CartItemProps) => {
               <img
                 src={product.image}
                 alt={product.name}
-                className="img-fluid rounded py-3"
+                className="img-fluid rounded"
                 loading="lazy"
                 style={{
                   maxHeight: "100px",
                   objectFit: "cover",
-                  filter: "drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.5))",
                 }}
               />
             ) : (
