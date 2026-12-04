@@ -1,6 +1,7 @@
 import { Card, Accordion, Spinner, Button } from "react-bootstrap";
 import { Calendar, PackageOpen, Trash2 } from "lucide-react";
 import { Bounce, ToastContainer } from "react-toastify";
+
 import { useOrdersTable } from "../../hooks";
 import {
   EmptySection,
@@ -41,7 +42,11 @@ function OrdersSection({ userId }: { userId: number }) {
           icon={<PackageOpen size={56} className="text-white" />}
         />
       ) : (
-        <Accordion alwaysOpen={false} className="d-flex flex-column gap-3">
+        <Accordion
+          alwaysOpen={false}
+          className="d-flex flex-column gap-3 border-0"
+          style={{ boxShadow: "none", overflow: "visible" }}
+        >
           {orders.map((order, index) => {
             const isDeleting = isOrderDeleting(order.id);
 
@@ -50,7 +55,10 @@ function OrdersSection({ userId }: { userId: number }) {
                 eventKey={String(index)}
                 key={order.id}
                 className="shadow-sm border-0"
-                style={{ borderRadius: "0.5rem", overflow: "hidden" }}
+                style={{
+                  borderRadius: "0.5rem",
+                  overflow: "hidden",
+                }}
               >
                 <Card className="shadow-sm border-0">
                   <Accordion.Header>
@@ -66,27 +74,30 @@ function OrdersSection({ userId }: { userId: number }) {
                           {formatDateDetailed(order.createdAt)}
                         </small>
 
-                        <div className="mt-2">
-                          <Button
-                            as="div"
-                            onClick={(e) => handleDeleteOrder(order, e)}
-                            className="btn btn-primary btn-sm"
-                            style={{ fontSize: ".85rem" }}
-                            disabled={deletingOrder}
-                          >
-                            {isDeleting ? (
-                              <>
-                                <Spinner className="me-2" size="sm" />
-                                Eliminando...
-                              </>
-                            ) : (
-                              <>
-                                <Trash2 size={16} className="me-2 mb-1" />
-                                Eliminar
-                              </>
-                            )}
-                          </Button>
-                        </div>
+                        {(order.status === "pending" ||
+                          order.status === "processing") && (
+                          <div className="mt-2">
+                            <Button
+                              as="div"
+                              onClick={(e) => handleDeleteOrder(order, e)}
+                              className="btn btn-primary btn-sm"
+                              style={{ fontSize: ".85rem" }}
+                              disabled={deletingOrder}
+                            >
+                              {isDeleting ? (
+                                <>
+                                  <Spinner className="me-2" size="sm" />
+                                  Cancelando...
+                                </>
+                              ) : (
+                                <>
+                                  <Trash2 size={16} className="me-2 mb-1" />
+                                  Cancelar orden
+                                </>
+                              )}
+                            </Button>
+                          </div>
+                        )}
                       </div>
 
                       <div className="fw-bold fs-5 custom__text-primary d-flex align-items-center gap-1 me-md-3">
@@ -105,6 +116,7 @@ function OrdersSection({ userId }: { userId: number }) {
                     <OrderTableSummary
                       subtotal={order.subtotal}
                       shipping={order.shipping}
+                      tax={order.tax}
                       total={order.total}
                     />
                   </Accordion.Body>
