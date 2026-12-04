@@ -1,5 +1,6 @@
 import { useState, MouseEvent } from "react";
 import { toast } from "react-toastify";
+
 import { useOrders, useDeleteOrder } from "./useOrders";
 import { Order } from "../../types";
 
@@ -17,10 +18,10 @@ export const useOrdersTable = (userId: number) => {
 
     try {
       await deleteOrder(userId, order.id);
-      toast.success("La órden ha sido eliminada");
+      toast.success("La orden ha sido cancelada");
     } catch (error) {
-      console.error("Error al eliminar la órden", error);
-      toast.error("Error al eliminar la órden. Intenta nuevamente.");
+      console.error("Error al cancelar la orden", error);
+      toast.error("Error al cancelar la orden. Intenta nuevamente.");
     } finally {
       setDeletingOrderId(null);
     }
