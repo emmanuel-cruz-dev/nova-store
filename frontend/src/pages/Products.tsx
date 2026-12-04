@@ -35,7 +35,7 @@ function Products() {
     setCurrentPage,
     clearFilters,
     handlePageChange,
-  } = useProductsPublicFilter(products, 6);
+  } = useProductsPublicFilter(products, 12);
 
   const categories = useMemo(
     () => [
