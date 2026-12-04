@@ -1,5 +1,7 @@
 import { LucideIcon } from "lucide-react";
 
+import { Category } from "./product.types";
+
 interface Trend {
   value: number;
   isPositive: boolean;
@@ -15,7 +17,7 @@ export interface RevenueByMonth {
 export interface TopProduct {
   id: number;
   name: string;
-  category: string;
+  category: Category;
   unitsSold: number;
   revenue: number;
   image: string;
