@@ -1,5 +1,6 @@
 import { Form, Badge } from "react-bootstrap";
 import { Eye, Trash2 } from "lucide-react";
+
 import { useAuthStore } from "../../stores";
 import {
   formatDateShort,
@@ -82,7 +83,7 @@ const UserRow = ({
           </Badge>
         </td>
       )}
-      <td>{user.orders?.length || 0}</td>
+      <td>{user.orderCount ?? user.orders?.length ?? 0}</td>
       <td>{formatDateShort(user.createdAt as string)}</td>
       <td className="text-nowrap align-middle">
         <button
