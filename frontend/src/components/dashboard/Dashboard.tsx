@@ -8,6 +8,7 @@ import {
   ClipboardList,
   Boxes,
 } from "lucide-react";
+
 import { useDashboard } from "../../hooks";
 import {
   StatCard,
@@ -27,7 +28,7 @@ function Dashboard() {
     return <DashboardError />;
   }
 
-  if (!stats) {
+  if (!isLoading && !stats) {
     return null;
   }
 
@@ -51,7 +52,7 @@ function Dashboard() {
         </Button>
       </div>
 
-      {isLoading ? (
+      {isLoading || !stats ? (
         <DashboardSkeleton />
       ) : (
         <>
