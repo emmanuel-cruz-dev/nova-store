@@ -1,6 +1,7 @@
 import { useState } from "react";
 import useSWR, { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
+
 import { userService } from "../../api";
 import { User, UserResponse, ApiError, UseUserByRoleReturn } from "../../types";
 
@@ -81,9 +82,9 @@ export const useUserByRole = (
       const currentData = data || ({} as UserResponse);
       const currentUsers = Array.isArray(currentData)
         ? currentData
-        : (currentData as UserResponse).data?.users ||
-          (currentData as UserResponse).data ||
-          [];
+        : Array.isArray(currentData.data)
+        ? currentData.data
+        : currentData.data?.users || [];
       const usersArray = Array.isArray(currentUsers) ? currentUsers : [];
       const remainingUsers = usersArray.length - 1;
 
@@ -108,7 +109,9 @@ export const useUserByRole = (
     const responseData = data as UserResponse | undefined;
     const totalPages =
       responseData && !Array.isArray(responseData)
-        ? responseData.data?.totalPages ||
+        ? (!Array.isArray(responseData.data)
+            ? responseData.data?.totalPages
+            : undefined) ||
           (responseData.total
             ? Math.ceil(responseData.total / initialLimit)
             : 1)
@@ -125,17 +128,22 @@ export const useUserByRole = (
     users = data;
   } else if (!Array.isArray(data)) {
     const responseData = data as UserResponse | undefined;
-    if (responseData?.data?.users && Array.isArray(responseData.data.users)) {
-      users = responseData.data.users;
-    } else if (Array.isArray(responseData?.data)) {
+    if (Array.isArray(responseData?.data)) {
       users = responseData.data;
+    } else if (
+      responseData?.data?.users &&
+      Array.isArray(responseData.data.users)
+    ) {
+      users = responseData.data.users;
     }
   }
 
   const responseData = data as UserResponse | undefined;
   const totalPages =
     responseData && !Array.isArray(responseData)
-      ? responseData.data?.totalPages ||
+      ? (!Array.isArray(responseData.data)
+          ? responseData.data?.totalPages
+          : undefined) ||
         (responseData.total ? Math.ceil(responseData.total / initialLimit) : 1)
       : 1;
 
