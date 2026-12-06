@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
-import { useAuthStore } from "../../stores";
-import { userService } from "../../api";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { getApiErrorDetail, userService } from "../../api";
 import { PasswordFormData, passwordSchema } from "../../schemas/authSchemas";
 
 export function usePasswordChange({
@@ -11,8 +11,6 @@ export function usePasswordChange({
 }: {
   onPasswordChanged: () => void;
 }) {
-  const { user, updateUserProfile } = useAuthStore();
-
   const [showPasswords, setShowPasswords] = useState({
     old: false,
     new: false,
@@ -42,16 +40,6 @@ export function usePasswordChange({
   };
 
   const onSubmit = async (data: PasswordFormData) => {
-    const userFound = await userService.getUserById(user?.id as number);
-
-    if (data.oldPassword !== userFound.password) {
-      setError("oldPassword", {
-        type: "manual",
-        message: "La contraseña anterior es incorrecta",
-      });
-      return;
-    }
-
     if (data.newPassword === data.oldPassword) {
       setError("newPassword", {
         type: "manual",
@@ -61,19 +49,25 @@ export function usePasswordChange({
     }
 
     try {
-      const updatedUser = await userService.updateUserPassword(
-        user?.id as number,
-        data.newPassword
-      );
-
-      await updateUserProfile(updatedUser);
+      await userService.changePassword(data.oldPassword, data.newPassword);
 
       onPasswordChanged();
       toast.success("Contraseña actualizada correctamente");
       reset();
     } catch (error) {
+      const detail = getApiErrorDetail(
+        error,
+        "Error al actualizar la contraseña"
+      );
+      if (detail.toLowerCase().includes("current password is incorrect")) {
+        setError("oldPassword", {
+          type: "manual",
+          message: "La contraseña anterior es incorrecta",
+        });
+      } else {
+        toast.error(detail);
+      }
       console.error("Error al actualizar la contraseña:", error);
-      toast.error("Error al actualizar la contraseña");
     }
   };
 
