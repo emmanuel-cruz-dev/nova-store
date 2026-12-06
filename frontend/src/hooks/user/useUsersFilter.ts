@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+
 import { normalizeText } from "../../utils";
 import {
   User,
@@ -60,7 +61,7 @@ export function useUsersFilter(
         normalizedFullName.includes(normalizedSearch) ||
         normalizedEmail.includes(normalizedSearch);
 
-      const hasOrders = (user.orders?.length || 0) > 0;
+      const hasOrders = (user.orderCount ?? user.orders?.length ?? 0) > 0;
       const matchesActivity =
         activityFilter === "all" ||
         (activityFilter === "active" && hasOrders) ||
