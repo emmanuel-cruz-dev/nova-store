@@ -1,6 +1,7 @@
 import { Row, Col, Card, Button, Form, InputGroup } from "react-bootstrap";
 import { Bounce, ToastContainer } from "react-toastify";
 import { User, Mail } from "lucide-react";
+
 import { useAuthStore } from "../../stores";
 import { useProfileUpdate } from "../../hooks";
 import { SectionHeader, PasswordChangeForm, AccountDeletionSection } from "..";
@@ -96,6 +97,8 @@ function ProfileMainContent() {
                       {...register("email")}
                       isInvalid={!!errors.email}
                       autoComplete="email"
+                      readOnly
+                      className="bg-light"
                     />
                     <Form.Control.Feedback type="invalid">
                       {errors.email?.message}
