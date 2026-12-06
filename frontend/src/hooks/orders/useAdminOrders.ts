@@ -1,6 +1,7 @@
 import { useState } from "react";
 import useSWR from "swr";
 import { toast } from "react-toastify";
+
 import { orderService } from "../../api";
 import { Order } from "../../types";
 
@@ -18,7 +19,7 @@ export const useAdminOrders = () => {
   const [updatingOrderId, setUpdatingOrderId] = useState<string | null>(null);
 
   const handleUpdateStatus = async (
-    userId: number,
+    _userId: number,
     orderId: string,
     newStatus: Order["status"]
   ) => {
@@ -27,7 +28,7 @@ export const useAdminOrders = () => {
 
       await mutate(
         async (currentOrders) => {
-          await orderService.updateOrderStatus(userId, orderId, newStatus);
+          await orderService.updateOrderStatus(orderId, newStatus);
 
           return currentOrders?.map((order) =>
             order.id === orderId ? { ...order, status: newStatus } : order
