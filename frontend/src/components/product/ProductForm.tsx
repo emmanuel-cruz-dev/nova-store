@@ -137,33 +137,36 @@ function ProductForm({
           <Form.Label className="mb-1">
             Categoría <span className="text-danger">*</span>
           </Form.Label>
-          <Form.Select {...register("category")} isInvalid={!!errors.category}>
+          <Form.Select
+            {...register("category_id")}
+            isInvalid={!!errors.category_id}
+          >
             <option value="">Seleccionar categoría</option>
-            <option value="tecnologia">Tecnología</option>
-            <option value="gaming">Gaming</option>
-            <option value="ropa-de-mujer">Ropa de mujer</option>
-            <option value="ropa-de-hombre">Ropa de hombre</option>
-            <option value="libros">Libros</option>
-            <option value="hogar">Hogar</option>
-            <option value="deportes">Deportes</option>
+            <option value="1">Tecnología</option>
+            <option value="2">Gaming</option>
+            <option value="4">Libros</option>
+            <option value="5">Hogar</option>
+            <option value="6">Deportes</option>
+            <option value="7">Ropa de hombre</option>
+            <option value="8">Ropa de mujer</option>
           </Form.Select>
           <Form.Control.Feedback type="invalid">
-            {errors.category?.message}
+            {errors.category_id?.message}
           </Form.Control.Feedback>
         </Form.Group>
 
         <Form.Group as={Col} md={4} controlId="formStatus">
           <Form.Label className="mb-1">Estado</Form.Label>
           <Form.Select
-            value={watch("isActive") ? "true" : "false"}
-            onChange={(e) => setValue("isActive", e.target.value === "true")}
-            isInvalid={!!errors.isActive}
+            value={watch("is_active") ? "true" : "false"}
+            onChange={(e) => setValue("is_active", e.target.value === "true")}
+            isInvalid={!!errors.is_active}
           >
             <option value="true">Activo</option>
             <option value="false">Inactivo</option>
           </Form.Select>
           <Form.Control.Feedback type="invalid">
-            {errors.isActive?.message}
+            {errors.is_active?.message}
           </Form.Control.Feedback>
         </Form.Group>
       </Row>
