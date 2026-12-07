@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+
 import { useAuthStore } from "../../stores";
 import { hasAdminAccess } from "../../utils";
 import { loginSchema, LoginFormData } from "../../schemas/authSchemas";
@@ -47,24 +48,21 @@ export function useLoginForm() {
       }
     } catch (error: unknown) {
       setAuthLoading(false);
-      if (
-        error instanceof Error &&
-        error.message.includes("El correo electrónico")
-      ) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Correo electrónico o contraseña incorrectos";
+
+      if (message.toLowerCase().includes("correo electrónico no está")) {
         setError("email", {
           type: "manual",
-          message: "El correo electrónico no está registrado",
-        });
-      } else if (
-        error instanceof Error &&
-        error.message.includes("La contraseña es incorrecta")
-      ) {
-        setError("password", {
-          type: "manual",
-          message: "La contraseña es incorrecta",
+          message,
         });
       } else {
-        console.error("Error al iniciar sesión:", error);
+        setError("password", {
+          type: "manual",
+          message,
+        });
       }
     }
   };
