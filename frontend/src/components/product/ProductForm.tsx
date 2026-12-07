@@ -1,4 +1,5 @@
 import { Form, Row, Col, Alert } from "react-bootstrap";
+
 import { ProductFormProps } from "../../types";
 
 function ProductForm({
@@ -42,13 +43,13 @@ function ProductForm({
             {...register("name")}
             autoComplete="off"
             isInvalid={!!errors.name}
-            maxLength={100}
+            maxLength={200}
           />
           <Form.Control.Feedback type="invalid">
             {errors.name?.message}
           </Form.Control.Feedback>
           <Form.Text className="text-muted">
-            {nameLength}/100 caracteres
+            {nameLength}/200 caracteres
           </Form.Text>
         </Form.Group>
 
@@ -77,13 +78,13 @@ function ProductForm({
             rows={2}
             {...register("description")}
             isInvalid={!!errors.description}
-            maxLength={300}
+            maxLength={500}
           />
           <Form.Control.Feedback type="invalid">
             {errors.description?.message}
           </Form.Control.Feedback>
           <Form.Text className="text-muted">
-            {descriptionLength}/300 caracteres
+            {descriptionLength}/500 caracteres
           </Form.Text>
         </Form.Group>
       </Row>
@@ -123,7 +124,7 @@ function ProductForm({
             type="text"
             {...register("brand")}
             isInvalid={!!errors.brand}
-            maxLength={50}
+            maxLength={100}
           />
           <Form.Control.Feedback type="invalid">
             {errors.brand?.message}
@@ -138,10 +139,13 @@ function ProductForm({
           </Form.Label>
           <Form.Select {...register("category")} isInvalid={!!errors.category}>
             <option value="">Seleccionar categoría</option>
-            <option value="hombres">Hombres</option>
-            <option value="mujeres">Mujeres</option>
             <option value="tecnologia">Tecnología</option>
             <option value="gaming">Gaming</option>
+            <option value="ropa-de-mujer">Ropa de mujer</option>
+            <option value="ropa-de-hombre">Ropa de hombre</option>
+            <option value="libros">Libros</option>
+            <option value="hogar">Hogar</option>
+            <option value="deportes">Deportes</option>
           </Form.Select>
           <Form.Control.Feedback type="invalid">
             {errors.category?.message}
