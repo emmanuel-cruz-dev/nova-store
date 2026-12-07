@@ -4,21 +4,6 @@ export function handleRetry() {
   window.location.reload();
 }
 
-export function renderCategory(category: string) {
-  switch (category) {
-    case "tecnologia":
-      return "Tecnología";
-    case "gaming":
-      return "Gaming";
-    case "hombres":
-      return "Ropa de Hombre";
-    case "mujeres":
-      return "Ropa de Mujer";
-    default:
-      return "Todos los productos";
-  }
-}
-
 export const getColSize = (displayCategories: CategoryDataProps[]) => {
   const count = displayCategories.length;
   if (count === 1) return 12;
