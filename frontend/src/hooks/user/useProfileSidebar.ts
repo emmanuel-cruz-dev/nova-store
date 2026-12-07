@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
+
 import { useAuthStore } from "../../stores";
 import { useUpdateUser } from "..";
 import { SafeUser } from "../../types";
@@ -17,6 +18,18 @@ export const useProfileSidebar = () => {
   });
 
   const [newAvatarUrl, setNewAvatarUrl] = useState(user?.avatar || "");
+
+  useEffect(() => {
+    if (user) {
+      setProfileData({
+        id: user.id || null,
+        email: user.email || "",
+        firstName: user.firstName || "",
+        lastName: user.lastName || "",
+        avatar: user.avatar || "",
+      });
+    }
+  }, [user]);
   const [showAvatarModal, setShowAvatarModal] = useState(false);
 
   const handleAvatarChange = async () => {
