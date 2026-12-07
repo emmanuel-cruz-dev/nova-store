@@ -1,4 +1,5 @@
 import { Card, Table, Badge } from "react-bootstrap";
+
 import { formatCurrency } from "../../utils";
 import { TopProduct } from "../../types";
 
@@ -6,8 +7,11 @@ function TopProductsTable({ products }: { products: TopProduct[] }) {
   const getCategoryBadgeVariant = (category: string) => {
     const variants: Record<string, string> = {
       tecnologia: "primary",
-      mujeres: "info",
-      hombres: "success",
+      "ropa-de-mujer": "success",
+      libros: "info",
+      hogar: "warning",
+      deportes: "danger",
+      "ropa-de-hombre": "info",
       gaming: "secondary",
     };
     return variants[category] || "secondary";
@@ -70,10 +74,10 @@ function TopProductsTable({ products }: { products: TopProduct[] }) {
                     </td>
                     <td>
                       <Badge
-                        bg={getCategoryBadgeVariant(product.category)}
+                        bg={getCategoryBadgeVariant(product.category.slug)}
                         className="text-capitalize"
                       >
-                        {product.category}
+                        {product.category.name}
                       </Badge>
                     </td>
                     <td className="text-end fw-semibold">
