@@ -1,5 +1,6 @@
 import { ChangeEvent, FormEvent } from "react";
 import { FieldErrors, UseFormRegister, UseFormSetValue } from "react-hook-form";
+
 import { ValidationErrors } from "./common.types";
 import { ProductFormData } from "../schemas/productSchema";
 import { ApiError } from "./user.types";
@@ -40,7 +41,7 @@ export interface ProductCardProps extends Partial<Product> {
 export type CreateProductDTO = Omit<
   Product,
   "id" | "category" | "stock_level" | "created_at" | "updated_at"
-> & {};
+>;
 
 export interface CategoriesProps {
   eyebrow: string;
@@ -111,23 +112,6 @@ export interface UseProductFormParams {
   productId?: string | number | null;
   onUpdate: (message: string, type: NotificationType) => void;
   onSuccess: () => void;
-}
-
-export interface UseProductFormReturn {
-  formData: CreateProductDTO;
-  validationErrors: ValidationErrors;
-  loadingProduct: boolean;
-  saving: boolean;
-  loading: boolean;
-  error: Error | null;
-  errorUpdate: Error | null;
-  isEditMode: boolean;
-  handleChange: (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => void;
-  handleIsActiveChange: (value: string) => void;
-  handleSubmit: (e: FormEvent<HTMLFormElement>) => Promise<void>;
-  resetForm: () => void;
 }
 
 export interface ProductFormProps {
