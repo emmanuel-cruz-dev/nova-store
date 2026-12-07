@@ -36,9 +36,12 @@ export const productSchema = z.object({
     .min(1, "La marca es requerida")
     .max(100, "La marca no puede exceder 100 caracteres"),
 
-  category: z.string().min(1, "La categoría es requerida"),
+  category_id: z.coerce
+    .number({ message: "La categoría es requerida" })
+    .int()
+    .positive("La categoría es requerida"),
 
-  isActive: z.boolean(),
+  is_active: z.boolean(),
 
   image: z
     .string()
