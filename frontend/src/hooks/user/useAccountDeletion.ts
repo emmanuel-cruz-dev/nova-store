@@ -2,15 +2,14 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { userService } from "../../api";
+
+import { getApiErrorDetail, userService } from "../../api";
 import {
   accountDeletionSchema,
   AccountDeletionFormData,
 } from "../../schemas/accountDeletionSchema";
-import { ApiError } from "../../types";
 
 export const useAccountDeletion = ({
-  userId,
   onLogout,
 }: {
   userId: number;
@@ -37,14 +36,7 @@ export const useAccountDeletion = ({
   });
 
   const deleteAccount = async (password: string) => {
-    const user = await userService.getUserById(userId);
-
-    if (user.password !== password) {
-      setIsDeleting(false);
-      throw new Error("La contraseña es incorrecta");
-    }
-
-    await userService.deleteUser(userId);
+    await userService.deleteMyAccount(password);
     onLogout();
     navigate("/", { replace: true });
   };
@@ -56,18 +48,17 @@ export const useAccountDeletion = ({
       setIsDeleting(true);
       await deleteAccount(data.password);
     } catch (err) {
-      const error = err as ApiError;
+      const detail = getApiErrorDetail(err, "Error al eliminar la cuenta");
 
-      if (error.message === "La contraseña es incorrecta") {
+      if (detail.toLowerCase().includes("password is incorrect")) {
         setError("password", {
           type: "manual",
           message: "La contraseña es incorrecta",
         });
       } else {
-        setError("root", {
+        setError("password", {
           type: "server",
-          message:
-            error.response?.data?.message || "Error al eliminar la cuenta",
+          message: detail,
         });
       }
 
