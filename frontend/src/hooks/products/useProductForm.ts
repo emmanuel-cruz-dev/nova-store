@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+
 import { useProductById } from "../index";
 import { useCreateProduct, useUpdateProduct } from "./useProducts";
 import { productSchema, ProductFormData } from "../../schemas/productSchema";
@@ -17,7 +18,7 @@ export function useProductForm(
     product,
     loading: loadingProduct,
     error: errorProduct,
-  } = useProductById(productId);
+  } = useProductById(productId, true);
 
   const {
     updateProduct,
@@ -47,8 +48,8 @@ export function useProductForm(
       stock: 0,
       rating: 0,
       brand: "",
-      category: "",
-      isActive: true,
+      category_id: 0,
+      is_active: true,
       image: "",
     },
   });
@@ -66,20 +67,24 @@ export function useProductForm(
         stock: product.stock || 0,
         rating: product.rating || 0,
         brand: product.brand || "",
-        category: product.category || "",
-        isActive: product.isActive ?? true,
+        category_id: product.category_id || 0,
+        is_active: product.is_active ?? true,
         image: product.image || "",
       });
     }
   }, [product, isEditMode, reset]);
 
   const onSubmit = async (data: ProductFormData) => {
+    const payload = {
+      ...data,
+      description: data.description || "",
+    };
     try {
       if (isEditMode) {
-        await updateProduct(productId, data);
+        await updateProduct(productId, payload);
         onUpdate("Producto actualizado exitosamente", "success");
       } else {
-        await createProduct(data);
+        await createProduct(payload);
         onUpdate("Producto creado exitosamente", "success");
       }
       onSuccess();
@@ -103,8 +108,8 @@ export function useProductForm(
       stock: 0,
       rating: 0,
       brand: "",
-      category: "",
-      isActive: true,
+      category_id: 0,
+      is_active: true,
       image: "",
     });
   };
