@@ -32,7 +32,6 @@ function Products() {
     setSearchTerm,
     setMinPrice,
     setMaxPrice,
-    setCurrentPage,
     clearFilters,
     handlePageChange,
   } = useProductsPublicFilter(products, 12);
@@ -47,8 +46,6 @@ function Products() {
 
   const handleCategoryChange = (category_id: number | null) => {
     handleCategoryClick(category_id);
-    clearFilters();
-    setCurrentPage(1);
   };
 
   const isEmptyStore =
