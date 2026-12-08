@@ -33,19 +33,21 @@
 
 - **Frontend completo** en React 19 + TypeScript
 - **Backend RESTful API** con FastAPI + PostgreSQL
-- Sistema de autenticación JWT con roles jerárquicos
+- **Integración completa Frontend-Backend** (migrado desde MockAPI al backend propio)
+- Sistema de autenticación JWT (access y refresh tokens) con renovación automática en cliente y roles jerárquicos
 - Base de datos con PostgreSQL + SQLAlchemy
-- **Categorías dinámicas** gestionables desde la API (reemplazan al enum hardcodeado)
+- **Categorías dinámicas** gestionables desde la API e integradas en catálogo y formularios (`category_id` y categoría anidada)
+- Checkout completo con datos de envío, métodos de pago, cálculo de impuestos y creación real de órdenes
 - Migraciones con Alembic
 - Deploy automatizado (Frontend: Vercel, Backend: Render, DB: Neon)
 - Documentación API interactiva (Swagger/ReDoc)
 
-### 🚧 En desarrollo
+### 🚧 En desarrollo / Próximamente
 
-- Integración frontend-backend
-- Migración desde MockAPI al backend propio
-- Sistema de pagos
+- Pasarela de pagos online
 - Notificaciones por email
+- Sistema de reviews y ratings
+- Rate limiting y analytics avanzado
 
 ---
 
@@ -56,11 +58,18 @@ nova-store/
 ├── README.md              # Este archivo
 ├── frontend/              # Cliente React + TypeScript
 │   ├── src/
+│   │   ├── api/          # Config Axios, tokenStorage y servicios por dominio
+│   │   ├── components/   # Componentes modulares por feature
+│   │   ├── hooks/        # Custom hooks por dominio
+│   │   ├── pages/        # Páginas principales
+│   │   ├── routes/       # Rutas y guards por rol
+│   │   ├── schemas/      # Validaciones Zod
+│   │   └── stores/       # Estado global con Zustand
 │   ├── public/
 │   └── README.md         # Documentación del frontend
 └── backend/               # API FastAPI + PostgreSQL
     ├── app/
-    │   ├── api/          # Endpoints REST
+    │   ├── api/          # Endpoints REST (/api/v1)
     │   ├── models/       # Modelos SQLAlchemy
     │   ├── schemas/      # Schemas Pydantic
     │   ├── repositories/ # Acceso a datos
@@ -80,7 +89,7 @@ nova-store/
 cd frontend
 pnpm install
 cp .env.example .env
-# Configurar VITE_BASE_API_URL
+# Por defecto apunta a http://localhost:8000/api/v1 (ajustar VITE_BASE_API_URL si es necesario)
 pnpm dev
 ```
 
@@ -124,12 +133,12 @@ uvicorn app.main:app --reload
 
 ### 🛒 Para clientes (customers)
 
-- Registro y autenticación con validación robusta
-- Catálogo con búsqueda y filtros avanzados (incluido filtro por categoría)
-- Carrito de compras con persistencia
-- Proceso de checkout completo
-- Historial de órdenes con estados
-- Gestión de perfil y eliminación de cuenta
+- Registro y autenticación JWT con renovación automática de sesión
+- Catálogo con búsqueda y filtros avanzados (incluido filtro dinámico por `category_id` y rango de precios)
+- Carrito de compras y lista de favoritos con persistencia local
+- Proceso de checkout completo con datos de envío y selección de método de pago
+- Historial de órdenes con seguimiento de estados y cancelación de órdenes propias
+- Gestión de perfil, cambio de contraseña y eliminación de cuenta
 
 ### 📊 Panel administrativo
 
@@ -223,9 +232,10 @@ El backend expone endpoints RESTful organizados por dominio:
 
 - `POST /` - Crear orden (autenticado)
 - `POST /guest` - Crear orden como invitado
-- `GET /my-orders` - Mis órdenes
+- `GET /` - Mis órdenes (paginado y filtrable)
 - `GET /{id}` - Detalle de orden
-- **Admin:** Todas las órdenes, cambio de estados, estadísticas
+- `POST /{id}/cancel` - Cancelar orden propia
+- **Admin:** Todas las órdenes (`/admin/all`), cambio de estados (`/admin/{id}/status`), estadísticas
 
 ### Dashboard (`/api/v1/dashboard`)
 
@@ -257,8 +267,8 @@ El backend expone endpoints RESTful organizados por dominio:
 
 **Orders** (órdenes de compra)
 
-- Campos: id, user_id, status, total, shipping_info, created_at
-- Estados: pending, processing, completed, cancelled
+- Campos: id, user_id, status, total, shipping_info, payment_method, created_at
+- Estados: pending, processing, shipped, completed, cancelled
 
 **OrderItems** (items de cada orden)
 
@@ -336,17 +346,20 @@ Después de ejecutar `python scripts/seed_db.py`:
 
 ## 🗺️ Roadmap
 
-### Fase actual: Integración
+### ✅ Fase de integración (Completada)
 
-- [ ] Conectar frontend con backend propio
-- [ ] Migrar de MockAPI a FastAPI
-- [ ] Adaptar el frontend a las categorías dinámicas (`category_id` y categoría anidada)
-- [ ] Optimización de rendimiento
+- [x] Conectar frontend con backend propio
+- [x] Migrar de MockAPI a FastAPI
+- [x] Adaptar el frontend a las categorías dinámicas (`category_id` y categoría anidada)
+- [x] Integrar autenticación JWT (access/refresh tokens), checkout y dashboard con la API real
 
-### Próximas funcionalidades
+### 🚧 Próximas funcionalidades
 
+- [ ] Pasarela de pagos online
+- [ ] Notificaciones por email
 - [ ] Sistema de reviews y ratings
-- [ ] Analytics avanzado
+- [ ] Rate limiting y analytics avanzado
+- [ ] Optimización de rendimiento
 
 ---
 
