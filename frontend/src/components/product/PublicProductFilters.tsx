@@ -1,5 +1,6 @@
 import { Row, Col, Form, InputGroup, Button } from "react-bootstrap";
 import { DollarSign, Search, X } from "lucide-react";
+
 import { PublicProductFiltersProps } from "../../types";
 
 function PublicProductFilters({
