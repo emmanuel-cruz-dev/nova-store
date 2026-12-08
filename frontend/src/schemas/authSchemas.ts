@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { NAME_REGEX } from "../utils";
 
 export const loginSchema = z.object({
