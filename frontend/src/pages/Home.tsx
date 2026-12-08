@@ -4,6 +4,7 @@ import {
   ProductSlideList,
   TestimonialSlider,
   FeaturesSection,
+  SearchBar,
   Newsletter,
   Categories,
   FAQs,
@@ -15,6 +16,7 @@ function Home() {
 
   return (
     <>
+      <SearchBar />
       <BannerCarousel slides={bannerSlides} />
 
       <Categories
