@@ -44,6 +44,7 @@ function ProductForm({
             autoComplete="off"
             isInvalid={!!errors.name}
             maxLength={200}
+            placeholder="Ej. Remera blanca"
           />
           <Form.Control.Feedback type="invalid">
             {errors.name?.message}
@@ -79,6 +80,7 @@ function ProductForm({
             {...register("description")}
             isInvalid={!!errors.description}
             maxLength={500}
+            placeholder="Detalles del producto..."
           />
           <Form.Control.Feedback type="invalid">
             {errors.description?.message}
@@ -125,6 +127,7 @@ function ProductForm({
             {...register("brand")}
             isInvalid={!!errors.brand}
             maxLength={100}
+            placeholder="Ej. Nike"
           />
           <Form.Control.Feedback type="invalid">
             {errors.brand?.message}
@@ -141,7 +144,9 @@ function ProductForm({
             {...register("category_id")}
             isInvalid={!!errors.category_id}
           >
-            <option value="">Seleccionar categoría</option>
+            <option value="0" disabled>
+              Seleccionar categoría
+            </option>
             <option value="1">Tecnología</option>
             <option value="2">Gaming</option>
             <option value="4">Libros</option>
