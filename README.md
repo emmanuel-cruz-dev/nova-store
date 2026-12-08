@@ -294,15 +294,15 @@ alembic downgrade -1
 
 ## 🔐 Seguridad implementada
 
-✅ Contraseñas hasheadas con bcrypt
-✅ JWT tokens con expiración
-✅ Refresh tokens para renovación
-✅ Validación de permisos por rol
-✅ CORS configurado correctamente
-✅ SQL injection prevenido (ORM)
-✅ Validación de entrada con Pydantic
-✅ SSL/TLS en producción
-✅ Variables de entorno para secretos
+✅ Contraseñas hasheadas con bcrypt  
+✅ JWT tokens con expiración  
+✅ Refresh tokens para renovación  
+✅ Validación de permisos por rol  
+✅ CORS configurado correctamente  
+✅ SQL injection prevenido (ORM)  
+✅ Validación de entrada con Pydantic  
+✅ SSL/TLS en producción  
+✅ Variables de entorno para secretos  
 ✅ Rate limiting (próximamente)
 
 ---
