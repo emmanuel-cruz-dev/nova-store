@@ -22,6 +22,7 @@ export { default as Categories } from "./home/Categories";
 export { default as FeaturesSection } from "./home/FeaturesSection";
 export { default as HighlightedFeatures } from "./home/HighlightedFeatures";
 export { default as Newsletter } from "./home/Newsletter";
+export { default as SearchBar } from "./home/SearchBar";
 export { default as TestimonialCard } from "./home/TestimonialCard";
 export { default as TestimonialSlider } from "./home/TestimonialSlider";
 export { default as FAQs } from "./home/FAQs";
