@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { isValidUrl } from "../utils";
 
 export const productSchema = z.object({
@@ -36,7 +37,7 @@ export const productSchema = z.object({
     .min(1, "La marca es requerida")
     .max(100, "La marca no puede exceder 100 caracteres"),
 
-  category_id: z.coerce
+  category_id: z
     .number({ message: "La categoría es requerida" })
     .int()
     .positive("La categoría es requerida"),
