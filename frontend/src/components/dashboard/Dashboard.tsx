@@ -84,9 +84,9 @@ function Dashboard() {
             <Col xs={12} sm={6} lg={4} xl={3}>
               <StatCard
                 title="Total Clientes"
-                value={stats.users.totalUsers}
+                value={stats.users.totalCustomers}
                 icon={Users}
-                variant={stats.users.totalUsers <= 5 ? "danger" : "info"}
+                variant={stats.users.totalCustomers <= 5 ? "danger" : "info"}
               />
             </Col>
 
