@@ -1,8 +1,45 @@
-import { AxiosError } from "axios";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { axiosInstance } from "../api";
-import { AuthState, RegisterData, SafeUser, User } from "../types";
+
+import {
+  axiosInstance,
+  BackendUser,
+  clearTokens,
+  getAccessToken,
+  getApiErrorDetail,
+  mapBackendUser,
+  registerAuthFailureHandler,
+  setTokens,
+  userService,
+} from "../api";
+import { AuthState, RegisterData, SafeUser } from "../types";
+
+interface AuthTokensResponse {
+  access_token: string;
+  token_type: string;
+  expires_in: number;
+  refresh_token?: string | null;
+}
+
+interface AuthResponse {
+  tokens: AuthTokensResponse;
+  user: BackendUser;
+  message?: string;
+}
+
+const translateAuthError = (detail: string): string => {
+  const lower = detail.toLowerCase();
+  if (lower.includes("incorrect email or password")) {
+    return "Correo electrónico o contraseña incorrectos";
+  }
+  if (lower.includes("account is deactivated")) {
+    return "Esta cuenta está desactivada";
+  }
+  if (lower.includes("email already registered")) {
+    return "El correo electrónico ya está registrado";
+  }
+  return detail;
+};
 
 export const useAuthStore = create<AuthState>()(
   persist(
@@ -12,64 +49,68 @@ export const useAuthStore = create<AuthState>()(
       loading: true,
       authLoading: false,
 
-      initializeAuth: () => {
-        set({ loading: false });
+      initializeAuth: async () => {
+        const token = getAccessToken();
+        if (!token) {
+          set({ isAuthenticated: false, user: null, loading: false });
+          return;
+        }
+
+        try {
+          const response = await axiosInstance.get<BackendUser>("/auth/me");
+          set({
+            isAuthenticated: true,
+            user: mapBackendUser(response.data),
+            loading: false,
+          });
+        } catch {
+          clearTokens();
+          set({ isAuthenticated: false, user: null, loading: false });
+        }
       },
 
       register: async (userData: RegisterData): Promise<SafeUser> => {
         set({ authLoading: true });
 
         try {
-          let existingUsers: User[] = [];
+          const response = await axiosInstance.post<AuthResponse>(
+            "/auth/register",
+            {
+              email: userData.email,
+              password: userData.password,
+              first_name: userData.firstName,
+              last_name: userData.lastName,
+            }
+          );
 
-          try {
-            const response = await axiosInstance.get<User[]>(
-              `/users?email=${userData.email}`
-            );
-            existingUsers = response.data || [];
-          } catch (error) {
-            const axiosError = error as AxiosError;
-            if (axiosError.response && axiosError.response.status !== 404) {
-              throw error;
+          const { tokens, user } = response.data;
+          setTokens(tokens.access_token, tokens.refresh_token);
+
+          let mappedUser = mapBackendUser(user);
+
+          if (userData.avatar && userData.avatar.trim() !== "") {
+            try {
+              mappedUser = await userService.updateMyProfile({
+                avatar: userData.avatar.trim(),
+              });
+            } catch (avatarErr) {
+              console.warn("Could not set initial avatar:", avatarErr);
             }
           }
 
-          if (existingUsers.length > 0) {
-            throw new Error("El correo electrónico ya está registrado");
-          }
-
-          const newUserData: Omit<User, "id"> = {
-            firstName: userData.firstName,
-            lastName: userData.lastName,
-            email: userData.email,
-            password: userData.password,
-            role: "customer",
-            createdAt: new Date().toISOString(),
-            avatar:
-              userData.avatar && userData.avatar.trim() !== ""
-                ? userData.avatar
-                : "https://i.imgur.com/p4HoTq6.jpeg",
-          };
-
-          const response = await axiosInstance.post<User>(
-            "/users",
-            newUserData
-          );
-          const newUser = response.data;
-
-          const { password: _, ...safeUser } = newUser;
           set({
-            user: safeUser,
+            user: mappedUser,
             isAuthenticated: true,
             authLoading: false,
           });
 
-          return safeUser;
+          return mappedUser;
         } catch (error) {
           set({ authLoading: false });
-          const err = error as Error;
-          console.error("Error en registro:", err.message);
-          throw error;
+          const message = translateAuthError(
+            getApiErrorDetail(error, "Error al registrar usuario")
+          );
+          throw new Error(message);
         }
       },
 
@@ -77,50 +118,40 @@ export const useAuthStore = create<AuthState>()(
         set({ authLoading: true });
 
         try {
-          let users: User[] = [];
-
-          try {
-            const response = await axiosInstance.get<User[]>(
-              `/users?email=${email}`
-            );
-            users = response.data || [];
-          } catch (error) {
-            const axiosError = error as AxiosError;
-            if (axiosError.response && axiosError.response.status === 404) {
-              throw new Error("El correo electrónico no está registrado");
+          const response = await axiosInstance.post<AuthResponse>(
+            "/auth/login",
+            {
+              email,
+              password,
             }
+          );
 
-            throw error;
-          }
+          const { tokens, user } = response.data;
+          setTokens(tokens.access_token, tokens.refresh_token);
 
-          if (users.length === 0) {
-            throw new Error("El correo electrónico no está registrado");
-          }
-
-          const foundUser = users.find((u) => u.password === password);
-
-          if (!foundUser) {
-            throw new Error("La contraseña es incorrecta");
-          }
-
-          const { password: _, ...safeUser } = foundUser;
+          const mappedUser = mapBackendUser(user);
 
           set({
             isAuthenticated: true,
-            user: safeUser,
+            user: mappedUser,
             authLoading: false,
           });
 
-          return safeUser;
+          return mappedUser;
         } catch (error) {
           set({ authLoading: false });
-          const err = error as Error;
-          console.error("Error en login:", err.message);
-          throw error;
+          const message = translateAuthError(
+            getApiErrorDetail(error, "Error al iniciar sesión")
+          );
+          throw new Error(message);
         }
       },
 
       logout: () => {
+        if (getAccessToken()) {
+          axiosInstance.post("/auth/logout").catch(() => {});
+        }
+        clearTokens();
         set({
           isAuthenticated: false,
           user: null,
@@ -142,9 +173,13 @@ export const useAuthStore = create<AuthState>()(
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {
-          state.loading = false;
+          state.initializeAuth();
         }
       },
     }
   )
 );
+
+registerAuthFailureHandler(() => {
+  useAuthStore.setState({ isAuthenticated: false, user: null, loading: false });
+});
