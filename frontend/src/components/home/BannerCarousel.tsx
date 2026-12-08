@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Carousel, Button, Container, Row, Col, Image } from "react-bootstrap";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight } from "lucide-react";
+
 import { BannerSlide } from "../../types";
 
 export default function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
@@ -18,7 +19,7 @@ export default function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
       pause="hover"
       indicators
       controls
-      className="py-3 py-md-4"
+      className="py-2"
       style={{
         background: "linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)",
       }}
