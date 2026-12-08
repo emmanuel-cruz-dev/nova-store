@@ -33,7 +33,6 @@ export { useScroll } from "./shared/useScroll";
 export { useIndeterminateCheckbox } from "./shared/useIndeterminateCheckbox";
 export { useVisibleFeatures } from "./shared/useVisibleFeatures";
 
-export { useCategorySelect } from "./user/useCategorySelect";
 export { useNewsletterSubscription } from "./user/useNewsletterSubscription";
 export { usePasswordChange } from "./user/usePasswordChange";
 export { useProfileSidebar } from "./user/useProfileSidebar";
