@@ -1,4 +1,5 @@
 import { Container, Row, Col } from "react-bootstrap";
+
 import { ProductCard, ErrorMessage, ProductsResultsLoader } from "../index";
 import { handleRetry } from "../../utils";
 import { ProductsGalleryProps } from "../../types";
