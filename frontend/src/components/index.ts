@@ -27,7 +27,6 @@ export { default as TestimonialSlider } from "./home/TestimonialSlider";
 export { default as FAQs } from "./home/FAQs";
 
 export { default as AvatarUpdateModal } from "./modals/AvatarUpdateModal";
-export { default as CheckoutModal } from "./modals/CheckoutModal";
 export { default as DeleteConfirmationModal } from "./modals/DeleteConfirmationModal";
 export { default as BulkDeleteConfirmationModal } from "./modals/BulkDeleteConfirmationModal";
 export { default as DiscountModal } from "./modals/DiscountModal";
