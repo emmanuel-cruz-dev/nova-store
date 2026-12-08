@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+
 import { CartStore, ProductToAdd } from "../types";
 
 export const useCartStore = create<CartStore>()(

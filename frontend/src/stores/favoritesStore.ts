@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+
 import { FavoritesState } from "../types";
 
 export const useFavoritesStore = create<FavoritesState>()(
