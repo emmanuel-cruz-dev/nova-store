@@ -141,7 +141,7 @@ function ProductForm({
             Categoría <span className="text-danger">*</span>
           </Form.Label>
           <Form.Select
-            {...register("category_id")}
+            {...register("category_id", { valueAsNumber: true })}
             isInvalid={!!errors.category_id}
           >
             <option value="0" disabled>
