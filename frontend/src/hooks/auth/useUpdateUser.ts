@@ -1,5 +1,6 @@
 import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
+
 import { userService } from "../../api";
 import { SafeUser, UseUpdateUserReturn } from "../../types";
 
@@ -12,7 +13,7 @@ export const useUpdateUser = (): UseUpdateUserReturn => {
   >(
     "updateUser",
     async (_, { arg: userData }: { arg: SafeUser }) => {
-      return await userService.updateUser(userData);
+      return await userService.updateMyProfile(userData);
     },
     {
       onSuccess: (updatedUser: SafeUser) => {
