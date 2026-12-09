@@ -1,5 +1,6 @@
-import { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { Offcanvas, Button, Spinner } from "react-bootstrap";
+
 import { useProductForm } from "../../hooks";
 import ProductForm from "./ProductForm";
 import { ProductSidebarFormProps } from "../../types";
@@ -35,7 +36,7 @@ function ProductSidebarForm({
     onHide();
   };
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = (e: SubmitEvent) => {
     e.preventDefault();
     handleSubmit();
   };
