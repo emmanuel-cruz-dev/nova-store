@@ -54,3 +54,30 @@ export const normalizeText = (text: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .trim()
     .replace(/\s+/g, " ");
+
+export const getApiErrorMessage = (error: unknown, fallback: string): string => {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "response" in error &&
+    typeof (error as { response?: unknown }).response === "object"
+  ) {
+    const data = (error as { response?: { data?: { detail?: unknown } } })
+      .response?.data;
+    if (typeof data?.detail === "string" && data.detail.trim()) {
+      return data.detail;
+    }
+    if (Array.isArray(data?.detail) && data.detail.length > 0) {
+      const firstMsg = data.detail[0]?.msg;
+      if (typeof firstMsg === "string" && firstMsg.trim()) {
+        return firstMsg;
+      }
+    }
+  }
+
+  if (error instanceof Error && error.message.trim()) {
+    return error.message;
+  }
+
+  return fallback;
+};
