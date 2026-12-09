@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Container, Row, Col } from "react-bootstrap";
+
 import {
   ProfileSidebar,
   ProfileMainContent,
@@ -8,6 +9,7 @@ import {
   UsersTable,
   AdminOrdersTable,
   Dashboard,
+  CategoriesTable,
 } from "../components";
 import { adminMenuItems } from "../data/menuItems";
 
@@ -29,6 +31,8 @@ function Admin() {
         return <ProfileMainContent />;
       case "products":
         return <ProductsTable />;
+      case "categories":
+        return <CategoriesTable />;
       case "orders":
         return <AdminOrdersTable />;
       case "users":
