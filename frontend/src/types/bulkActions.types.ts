@@ -78,6 +78,9 @@ export interface StockAdjustmentModalProps extends BaseActionModalProps {
 
 export interface BulkDeleteConfirmationModalProps extends BaseActionModalProps {
   onConfirm: () => void;
+  entitySingular?: string;
+  entityPlural?: string;
+  warningMessage?: string;
 }
 
 interface BaseToolbarProps {
@@ -97,4 +100,9 @@ export interface BulkActionsToolbarProps extends BaseToolbarProps {
 
 export interface BulkUserActionsToolbarProps extends BaseToolbarProps {
   onChangeRole: () => void;
+}
+
+export interface BulkCategoryActionsToolbarProps extends BaseToolbarProps {
+  onActivate: () => void;
+  onDeactivate: () => void;
 }
