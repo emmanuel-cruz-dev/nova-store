@@ -1,5 +1,6 @@
 from typing import Annotated
 from pydantic import AfterValidator, StringConstraints
+from app.utils.text import slugify
 
 
 def _slugify_validator(v: str) -> str:
