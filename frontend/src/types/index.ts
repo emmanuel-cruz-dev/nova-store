@@ -8,3 +8,4 @@ export * from "./checkout.types";
 export * from "./favorites.types";
 export * from "./dashboard.types";
 export * from "./bulkActions.types";
+export * from "./category.types";
