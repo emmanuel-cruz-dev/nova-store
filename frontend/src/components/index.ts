@@ -8,6 +8,8 @@ export { default as EmptyCartCard } from "./cart/EmptyCartCard";
 export { default as OrderSummary } from "./cart/OrderSummary";
 export { default as SummaryRow } from "./cart/SummaryRow";
 
+export { default as CategoriesTable } from "./category/CategoriesTable";
+
 export { default as Dashboard } from "./dashboard/Dashboard";
 export { default as DashboardSkeleton } from "./dashboard/DashboardSkeleton";
 export { default as OrderStatusChart } from "./dashboard/OrderStatusChart";
