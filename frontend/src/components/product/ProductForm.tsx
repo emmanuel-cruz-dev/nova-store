@@ -1,6 +1,7 @@
 import { Form, Row, Col, Alert } from "react-bootstrap";
 
 import { ProductFormProps } from "../../types";
+import { useCategories } from "../../hooks";
 
 function ProductForm({
   register,
@@ -10,15 +11,23 @@ function ProductForm({
   errorUpdate,
   setValue,
 }: ProductFormProps) {
+  const {
+    categories,
+    loading: loadingCategories,
+    error: errorCategories,
+  } = useCategories();
   const nameLength = watch("name")?.length || 0;
   const descriptionLength = watch("description")?.length || 0;
   const imageUrl = watch("image");
 
   return (
     <>
-      {(error || errorUpdate) && (
+      {(error || errorUpdate || errorCategories) && (
         <Alert variant="danger" dismissible>
-          {error?.message || errorUpdate?.message || "Error desconocido"}
+          {error?.message ||
+            errorUpdate?.message ||
+            errorCategories?.message ||
+            "Error desconocido"}
         </Alert>
       )}
 
@@ -143,17 +152,18 @@ function ProductForm({
           <Form.Select
             {...register("category_id", { valueAsNumber: true })}
             isInvalid={!!errors.category_id}
+            disabled={loadingCategories}
           >
             <option value="0" disabled>
-              Seleccionar categoría
+              {loadingCategories
+                ? "Cargando categorías..."
+                : "Seleccionar categoría"}
             </option>
-            <option value="1">Tecnología</option>
-            <option value="2">Gaming</option>
-            <option value="4">Libros</option>
-            <option value="5">Hogar</option>
-            <option value="6">Deportes</option>
-            <option value="7">Ropa de hombre</option>
-            <option value="8">Ropa de mujer</option>
+            {categories.map((category) => (
+              <option key={category.id} value={category.id}>
+                {category.name}
+              </option>
+            ))}
           </Form.Select>
           <Form.Control.Feedback type="invalid">
             {errors.category_id?.message}
