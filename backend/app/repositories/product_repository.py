@@ -146,7 +146,7 @@ class ProductRepository:
             .count()
         )
 
-    def count_low_stock(self, threshold: int = 10) -> int:
+    def count_low_stock(self, threshold: int = 5) -> int:
         return (
             self.db.query(Product)
             .filter(
