@@ -1,5 +1,6 @@
 import { Form, InputGroup, Row, Col, Button } from "react-bootstrap";
 import { Search, DollarSign, X } from "lucide-react";
+
 import { ProductStatus, StockLevel, ProductFiltersCommon } from "../../types";
 
 const ProductFilters = ({
