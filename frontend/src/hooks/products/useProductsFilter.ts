@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+
 import {
   Product,
   UseProductsFilterReturn,
@@ -42,8 +43,8 @@ export function useProductsFilter(
 
       const matchesStatus =
         statusFilter === "all" ||
-        (statusFilter === "active" && product.isActive) ||
-        (statusFilter === "inactive" && !product.isActive);
+        (statusFilter === "active" && product.is_active) ||
+        (statusFilter === "inactive" && !product.is_active);
 
       const productStockLevel = getStockLevel(product.stock);
       const matchesStock =
