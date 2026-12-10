@@ -1,5 +1,6 @@
 import { Modal, Button, Alert } from "react-bootstrap";
 import { Trash2 } from "lucide-react";
+
 import { BulkDeleteConfirmationModalProps } from "../../types";
 
 function BulkDeleteConfirmationModal({
@@ -8,7 +9,13 @@ function BulkDeleteConfirmationModal({
   onConfirm,
   selectedCount,
   isProcessing,
+  entitySingular = "producto",
+  entityPlural = "productos",
+  warningMessage,
 }: BulkDeleteConfirmationModalProps) {
+  const isSingle = selectedCount === 1;
+  const entityLabel = isSingle ? entitySingular : entityPlural;
+
   return (
     <Modal show={show} onHide={onHide} centered>
       <Modal.Header closeButton>
@@ -23,13 +30,16 @@ function BulkDeleteConfirmationModal({
         </Alert>
         <p>
           ¿Estás seguro de que deseas eliminar <strong>{selectedCount}</strong>{" "}
-          {selectedCount === 1 ? "producto" : "productos"}?
+          {entityLabel}?
         </p>
         <p className="text-muted mb-0">
           <small>
-            Todos los datos de{" "}
-            {selectedCount === 1 ? "este producto" : "estos productos"} se
-            eliminarán permanentemente.
+            {warningMessage ||
+              `Todos los datos de ${
+                isSingle
+                  ? `este/a ${entitySingular}`
+                  : `estos/as ${entityPlural}`
+              } se eliminarán permanentemente.`}
           </small>
         </p>
       </Modal.Body>
