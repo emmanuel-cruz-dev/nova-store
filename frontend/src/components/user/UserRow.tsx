@@ -2,6 +2,7 @@ import { Form, Badge } from "react-bootstrap";
 import { Eye, Trash2 } from "lucide-react";
 
 import { useAuthStore } from "../../stores";
+import { CustomTooltip } from "..";
 import {
   formatDateShort,
   getRoleBadgeVariant,
@@ -86,20 +87,25 @@ const UserRow = ({
       <td>{user.orderCount ?? user.orders?.length ?? 0}</td>
       <td>{formatDateShort(user.createdAt as string)}</td>
       <td className="text-nowrap align-middle">
-        <button
-          onClick={() => onShowDetails(user.id as number)}
-          className="btn btn-secondary btn-sm me-2"
-        >
-          <Eye size={18} className="me-2" />
-          Ver detalles
-        </button>
-        <button
-          className="btn btn-secondary btn-sm"
-          onClick={() => onDelete(user)}
-        >
-          <Trash2 size={18} className="me-2" />
-          Eliminar
-        </button>
+        <CustomTooltip text="Ver detalles">
+          <button
+            onClick={() => onShowDetails(user.id as number)}
+            className="btn btn-secondary me-2 d-inline-flex align-items-center justify-content-center rounded-circle"
+            style={{ width: "40px", height: "40px", padding: 0 }}
+          >
+            <Eye size={18} />
+          </button>
+        </CustomTooltip>
+
+        <CustomTooltip text="Eliminar">
+          <button
+            onClick={() => onDelete(user)}
+            className="btn btn-secondary  d-inline-flex align-items-center justify-content-center rounded-circle"
+            style={{ width: "40px", height: "40px", padding: 0 }}
+          >
+            <Trash2 size={18} />
+          </button>
+        </CustomTooltip>
       </td>
     </tr>
   );
