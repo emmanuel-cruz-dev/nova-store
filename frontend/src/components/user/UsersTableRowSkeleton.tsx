@@ -1,4 +1,5 @@
 import { Placeholder } from "react-bootstrap";
+
 import { useAuthStore } from "../../stores";
 import { isSuperAdmin } from "../../utils";
 
@@ -52,14 +53,14 @@ function UsersTableRowSkeleton() {
         <div className="d-flex gap-2">
           <Placeholder animation="wave">
             <Placeholder
-              style={{ width: 90, height: 24 }}
-              className="rounded"
+              style={{ width: 32, height: 32 }}
+              className="rounded-circle"
             />
           </Placeholder>
           <Placeholder animation="wave">
             <Placeholder
-              style={{ width: 90, height: 24 }}
-              className="rounded"
+              style={{ width: 32, height: 32 }}
+              className="rounded-circle"
             />
           </Placeholder>
         </div>
