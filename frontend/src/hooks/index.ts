@@ -43,4 +43,16 @@ export { useAccountDeletion } from "./user/useAccountDeletion";
 export { useUsersFilter } from "./user/useUsersFilter";
 export { useBulkUserActions } from "./user/useBulkUserActions";
 
-export { useCategories } from "./categories/useCategories";
+export {
+  useCategories,
+  useAdminCategories,
+  useCategoryById,
+  useCreateCategory,
+  useUpdateCategory,
+  useDeleteCategory,
+  useRestoreCategory,
+} from "./categories/useCategories";
+export { useCategoriesTable } from "./categories/useCategoriesTable";
+export { useCategoriesFilter } from "./categories/useCategoriesFilter";
+export { useCategoryForm } from "./categories/useCategoryForm";
+export { useBulkCategoryActions } from "./categories/useBulkCategoryActions";

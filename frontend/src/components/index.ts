@@ -9,6 +9,14 @@ export { default as OrderSummary } from "./cart/OrderSummary";
 export { default as SummaryRow } from "./cart/SummaryRow";
 
 export { default as CategoriesTable } from "./category/CategoriesTable";
+export { default as CategoryFilters } from "./category/CategoryFilters";
+export { default as CategoryTableWrapper } from "./category/CategoryTableWrapper";
+export { default as CategoryTableHeader } from "./category/CategoryTableHeader";
+export { default as CategoryRow } from "./category/CategoryRow";
+export { default as CategoryTableRowSkeleton } from "./category/CategoryTableRowSkeleton";
+export { default as CategorySidebarForm } from "./category/CategorySidebarForm";
+export { default as BulkCategoryActionsToolbar } from "./category/BulkCategoryActionsToolbar";
+export { default as CategoryDeleteModal } from "./category/CategoryDeleteModal";
 
 export { default as Dashboard } from "./dashboard/Dashboard";
 export { default as DashboardSkeleton } from "./dashboard/DashboardSkeleton";
