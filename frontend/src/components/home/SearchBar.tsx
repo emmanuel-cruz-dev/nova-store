@@ -36,18 +36,15 @@ function SearchBar() {
           className="d-flex justify-content-center"
         >
           <div
+            className="pill-bar"
             style={{
-              display: "flex",
-              alignItems: "center",
               maxWidth: "720px",
-              width: "100%",
-              backgroundColor: "white",
-              borderRadius: "25px",
               paddingLeft: "18px",
             }}
           >
             <Search
               size={18}
+              aria-hidden="true"
               style={{
                 color: "#0B5394",
                 flexShrink: 0,
@@ -62,27 +59,9 @@ function SearchBar() {
               value={term}
               onChange={(e) => setTerm(e.target.value)}
               autoComplete="off"
-              style={{
-                borderRadius: "25px 0 0 25px",
-                padding: "10px 16px 10px 4px",
-                border: "none",
-                boxShadow: "none",
-                fontSize: "1rem",
-                backgroundColor: "transparent",
-              }}
+              className="pill-bar__input"
             />
-            <Button
-              type="submit"
-              style={{
-                backgroundColor: "#0B5394",
-                border: "2px solid white",
-                borderRadius: "25px",
-                padding: "10px 38px",
-                fontWeight: "600",
-                fontSize: "1rem",
-                whiteSpace: "nowrap",
-              }}
-            >
+            <Button type="submit" className="pill-bar__btn">
               Buscar
             </Button>
           </div>
