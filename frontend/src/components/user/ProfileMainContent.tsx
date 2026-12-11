@@ -1,5 +1,4 @@
 import { Row, Col, Card, Button, Form, InputGroup } from "react-bootstrap";
-import { Bounce, ToastContainer } from "react-toastify";
 import { User, Mail } from "lucide-react";
 
 import { useAuthStore } from "../../stores";
@@ -130,13 +129,6 @@ function ProfileMainContent() {
           </Form>
         </Card.Body>
       </Card>
-
-      <ToastContainer
-        position="bottom-left"
-        pauseOnHover={true}
-        theme="dark"
-        transition={Bounce}
-      />
 
       {showPasswordChange && (
         <PasswordChangeForm onPasswordChanged={handlePasswordChange} />
