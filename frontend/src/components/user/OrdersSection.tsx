@@ -1,6 +1,5 @@
 import { Card, Accordion, Spinner, Button } from "react-bootstrap";
 import { Calendar, PackageOpen, Trash2 } from "lucide-react";
-import { Bounce, ToastContainer } from "react-toastify";
 
 import { useOrdersTable } from "../../hooks";
 import {
@@ -126,13 +125,6 @@ function OrdersSection({ userId }: { userId: number }) {
           })}
         </Accordion>
       )}
-
-      <ToastContainer
-        position="bottom-left"
-        pauseOnHover
-        theme="dark"
-        transition={Bounce}
-      />
     </section>
   );
 }
