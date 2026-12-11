@@ -109,7 +109,6 @@ const getUserOrders = async (): Promise<Order[]> => {
       "/orders?page=1&limit=100"
     );
 
-    console.log("data en el servicio:", data);
     const summaries = data.items || [];
     const detailedOrders = await Promise.all(
       summaries.map((summary) =>
