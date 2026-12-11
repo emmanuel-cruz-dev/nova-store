@@ -66,7 +66,7 @@ function CategoryForm({
             autoComplete="off"
             isInvalid={!!errors.slug}
             maxLength={100}
-            placeholder="ej. tecnologia"
+            placeholder="Ej. tecnologia"
           />
           <Form.Control.Feedback type="invalid">
             {errors.slug?.message}
@@ -134,4 +134,3 @@ function CategoryForm({
 }
 
 export default CategoryForm;
-
