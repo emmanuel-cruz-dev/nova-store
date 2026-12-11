@@ -49,6 +49,7 @@ const ProductFilters = ({
             id="minPrice"
             type="number"
             value={minPrice}
+            placeholder="0"
             onChange={(e) => setMinPrice(e.target.value)}
           />
         </InputGroup>
