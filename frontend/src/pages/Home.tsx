@@ -1,6 +1,7 @@
-import { useProducts } from "../hooks";
+import { useBannerSlides, useProducts } from "../hooks";
 import {
   BannerCarousel,
+  BannerCarouselSkeleton,
   ProductSlideList,
   TestimonialSlider,
   FeaturesSection,
@@ -9,15 +10,19 @@ import {
   Categories,
   FAQs,
 } from "../components";
-import { bannerSlides } from "../data/bannerSlides";
 
 function Home() {
-  const { products, loading, error } = useProducts(1, 6);
+  const { products, loading: loadingProducts, error } = useProducts(1, 6);
+  const { slides, loading: loadingBannerSlides } = useBannerSlides(7);
 
   return (
     <>
       <SearchBar />
-      <BannerCarousel slides={bannerSlides} />
+      {loadingBannerSlides ? (
+        <BannerCarouselSkeleton />
+      ) : (
+        slides.length > 0 && <BannerCarousel slides={slides} />
+      )}
 
       <Categories
         eyebrow="Explorá por categoría"
@@ -29,7 +34,7 @@ function Home() {
         eyebrow="Selección especial"
         heading="Productos destacados"
         products={products}
-        loading={loading}
+        loading={loadingProducts}
         error={error as Error}
       />
 

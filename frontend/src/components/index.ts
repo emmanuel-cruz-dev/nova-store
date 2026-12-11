@@ -26,6 +26,7 @@ export { default as TopProductsTable } from "./dashboard/TopProductsTable";
 export { default as DashboardError } from "./dashboard/DashboardError";
 
 export { default as BannerCarousel } from "./home/BannerCarousel";
+export { default as BannerCarouselSkeleton } from "./home/BannerCarouselSkeleton";
 export { default as ComingSoon } from "./home/ComingSoon";
 export { default as HomeSectionHeader } from "./home/HomeSectionHeader";
 export { default as Categories } from "./home/Categories";
