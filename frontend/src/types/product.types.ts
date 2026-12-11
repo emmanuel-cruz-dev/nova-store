@@ -1,7 +1,6 @@
-import { ChangeEvent, FormEvent } from "react";
+import { ChangeEvent } from "react";
 import { FieldErrors, UseFormRegister, UseFormSetValue } from "react-hook-form";
 
-import { ValidationErrors } from "./common.types";
 import { ProductFormData } from "../schemas/productSchema";
 import { ApiError } from "./user.types";
 
