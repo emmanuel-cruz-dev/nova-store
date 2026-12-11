@@ -1,5 +1,4 @@
 import { Spinner, Badge, Card, Form, Accordion } from "react-bootstrap";
-import { Bounce, ToastContainer } from "react-toastify";
 import { Calendar, User, Mail, Clipboard } from "lucide-react";
 
 import { useAdminOrders } from "../../hooks/orders/useAdminOrders";
@@ -176,13 +175,6 @@ function AdminOrdersTable() {
           ))}
         </Accordion>
       )}
-
-      <ToastContainer
-        position="bottom-left"
-        pauseOnHover
-        theme="dark"
-        transition={Bounce}
-      />
     </section>
   );
 }
