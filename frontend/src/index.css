@@ -290,3 +290,46 @@
   height: 4px;
   background-color: var(--color-primary);
 }
+
+.pill-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+.pill-bar__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  border-radius: 25px 0 0 25px !important;
+  padding: 8px 10px 8px 4px !important;
+  font-size: 0.9rem !important;
+}
+
+.pill-bar__btn {
+  flex-shrink: 0;
+  background-color: #0b5394 !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 25px !important;
+  padding: 8px 18px !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  white-space: nowrap;
+}
+
+@media (min-width: 576px) {
+  .pill-bar__input {
+    padding: 11px 16px 11px 4px !important;
+    font-size: 1rem !important;
+  }
+
+  .pill-bar__btn {
+    padding: 11px 38px !important;
+    font-size: 1rem !important;
+  }
+}
