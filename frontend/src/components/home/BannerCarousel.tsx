@@ -19,7 +19,7 @@ export default function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
       pause="hover"
       indicators
       controls
-      className="py-2"
+      className="py-1"
       style={{
         background: "linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)",
       }}
@@ -55,7 +55,8 @@ export default function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
                         <Image
                           src={slide.image}
                           alt={slide.title}
-                          className="img-fluid rounded"
+                          className="rounded w-100"
+                          style={{ maxHeight: "360px", objectFit: "cover" }}
                         />
                       </motion.div>
                     </Col>
@@ -98,10 +99,10 @@ export default function BannerCarousel({ slides }: { slides: BannerSlide[] }) {
                         <Button
                           variant="primary"
                           onClick={() => navigate(slide.buttonLink)}
-                          className="px-4 mb-4 mb-md-0 d-inline-flex align-items-center gap-2"
+                          className="px-5 py-2 mb-4 mb-md-0 d-inline-flex align-items-center gap-2"
                         >
                           {slide.buttonText}
-                          <ArrowRight size={20} />
+                          <ArrowRight size={20} aria-hidden="true" />
                         </Button>
                       </motion.div>
                     </Col>
