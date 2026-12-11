@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "react-bootstrap";
-import { ToastContainer, Bounce } from "react-toastify";
 import { Info, Users } from "lucide-react";
+
 import {
   useUsersTable,
   useUsersFilter,
@@ -298,13 +298,6 @@ function UsersTable() {
           isLoading={loading}
         />
       )}
-
-      <ToastContainer
-        position="bottom-left"
-        pauseOnHover={true}
-        theme="dark"
-        transition={Bounce}
-      />
     </section>
   );
 }
