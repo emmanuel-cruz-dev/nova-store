@@ -56,3 +56,5 @@ export { useCategoriesTable } from "./categories/useCategoriesTable";
 export { useCategoriesFilter } from "./categories/useCategoriesFilter";
 export { useCategoryForm } from "./categories/useCategoryForm";
 export { useBulkCategoryActions } from "./categories/useBulkCategoryActions";
+
+export { useBannerSlides } from "./home/useBannerSlides";
