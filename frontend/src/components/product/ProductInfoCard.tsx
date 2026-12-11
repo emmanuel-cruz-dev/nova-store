@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Card, Button } from "react-bootstrap";
-import { ToastContainer, Bounce } from "react-toastify";
 import { LogIn } from "lucide-react";
 
 import { useAuthStore } from "../../stores";
@@ -57,12 +56,6 @@ const ProductInfoCard = ({ product }: ProductItemProps) => {
           </Link>
         )}
       </Card.Body>
-      <ToastContainer
-        position="bottom-left"
-        pauseOnHover={true}
-        theme="dark"
-        transition={Bounce}
-      />
     </Card>
   );
 };
