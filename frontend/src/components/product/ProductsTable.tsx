@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Button } from "react-bootstrap";
-import { ToastContainer, Bounce } from "react-toastify";
 import { Package, PackagePlus } from "lucide-react";
 
 import {
@@ -346,13 +345,6 @@ function ProductsTable() {
           isLoading={loading}
         />
       )}
-
-      <ToastContainer
-        position="bottom-left"
-        pauseOnHover={true}
-        theme="dark"
-        transition={Bounce}
-      />
     </section>
   );
 }
