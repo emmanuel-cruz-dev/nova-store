@@ -27,10 +27,16 @@ interface PaginatedCategoriesResponse {
   pages: number;
 }
 
+interface CategoriesResponse {
+  categories: BackendCategory[];
+}
+
 export interface CategoryItem {
   id: number;
   name: string;
   slug: string;
+  description: string;
+  image: string | null;
   productCount: number;
 }
 
@@ -82,22 +88,22 @@ const toBackendCategoryPayload = (
 
 const getCategories = async (): Promise<CategoryItem[]> => {
   try {
-    const response = await axiosInstance.get<PaginatedCategoriesResponse>(
-      "/categories?page=1&limit=100&sort_by=name&sort_order=asc"
+    const response = await axiosInstance.get<CategoriesResponse>(
+      "/categories/all"
     );
 
     if (!response.data) {
       throw new Error("Empty response from server");
     }
 
-    return (response.data.items || [])
-      .filter((category) => category.is_active)
-      .map((category) => ({
-        id: category.id,
-        name: category.name,
-        slug: category.slug,
-        productCount: category.product_count ?? 0,
-      }));
+    return (response.data.categories || []).map((category) => ({
+      id: category.id,
+      name: category.name,
+      slug: category.slug,
+      description: category.description || "",
+      image: category.image || null,
+      productCount: category.product_count ?? 0,
+    }));
   } catch (error) {
     console.error("Error fetching categories", error);
     throw error;
@@ -138,7 +144,8 @@ const getAdminCategories = async (
 
     if (error instanceof AxiosError) {
       throw new Error(
-        error.response?.data?.detail || `Server error: ${error.response?.status}`
+        error.response?.data?.detail ||
+          `Server error: ${error.response?.status}`
       );
     }
     throw error;
@@ -239,10 +246,7 @@ const restoreCategory = async (id: number): Promise<CategoryAdmin> => {
   }
 };
 
-const bulkUpdateStatus = async (
-  categoryIds: number[],
-  isActive: boolean
-) => {
+const bulkUpdateStatus = async (categoryIds: number[], isActive: boolean) => {
   let successCount = 0;
 
   for (const id of categoryIds) {
