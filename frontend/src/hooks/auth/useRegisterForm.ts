@@ -38,8 +38,7 @@ export function useRegisterForm() {
       avatar && avatar.trim() !== "" ? { ...dataToSend, avatar } : dataToSend;
 
     try {
-      const newUser = await registerUser(finalData);
-      console.log("Nuevo usuario:", newUser.email);
+      await registerUser(finalData);
     } catch (error: unknown) {
       const message =
         error instanceof Error ? error.message : "Error al registrar usuario";
