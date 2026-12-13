@@ -26,7 +26,7 @@ function OrdersSection({ userId }: { userId: number }) {
   return (
     <section>
       <SectionHeader
-        title="Mis órdenes"
+        title="Órdenes"
         subtitle="Revisa el estado y el historial de tus compras"
       />
 
