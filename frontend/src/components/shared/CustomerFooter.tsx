@@ -1,5 +1,6 @@
 import { Container, Row, Col } from "react-bootstrap";
 import { Phone, Clock, Building, Mail } from "lucide-react";
+
 import { Facebook, Instagram, Linkedin, Youtube } from "../../icons";
 
 function CustomerFooter() {
@@ -150,7 +151,7 @@ function CustomerFooter() {
           Copyright © 2025 NovaStore. Todos los derechos reservados.
           Desarrollado por{" "}
           <a
-            href="https://emmanuel-cruz.netlify.app/"
+            href="https://emmanuel-cruz-dev.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-white footer__developer-link"
