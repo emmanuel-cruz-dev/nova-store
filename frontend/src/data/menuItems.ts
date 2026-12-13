@@ -23,7 +23,7 @@ export const adminMenuItems: MenuItem[] = [
 
 export const userMenuItems: MenuItem[] = [
   { id: "profile", icon: User, label: "Mi perfil" },
-  { id: "orders", icon: ClipboardList, label: "Mis órdenes" },
+  { id: "orders", icon: ClipboardList, label: "Órdenes" },
   { id: "favorites", icon: Heart, label: "Favoritos" },
   { id: "logout", icon: LogOut, label: "Cerrar sesión" },
 ];
