@@ -1,4 +1,5 @@
 import { Container, Row, Col } from "react-bootstrap";
+
 import { useAuthStore } from "../../stores";
 import { formatRoleName } from "../../utils";
 
@@ -39,7 +40,7 @@ function AdminFooter() {
           <p className="mb-0 fs-6 fs-xl-5">
             © 2025 NovaStore. Desarrollado por{" "}
             <a
-              href="https://emmanuel-cruz.netlify.app/"
+              href="https://emmanuel-cruz-dev.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white footer__developer-link"
