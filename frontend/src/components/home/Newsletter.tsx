@@ -1,6 +1,6 @@
 import { Container, Row, Col, Form, Button } from "react-bootstrap";
-import { Bounce, ToastContainer } from "react-toastify";
 import { motion } from "motion/react";
+
 import { useNewsletterSubscription } from "../../hooks";
 
 function Newsletter() {
@@ -49,43 +49,27 @@ function Newsletter() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
+                className="pill-bar"
                 style={{
-                  display: "flex",
                   maxWidth: "600px",
-                  backgroundColor: "white",
-                  borderRadius: "25px",
-                  width: "100%",
-                  gap: "0",
+                  paddingLeft: "18px",
                 }}
               >
+                <Form.Label htmlFor="email" className="visually-hidden">
+                  Correo electrónico para el newsletter
+                </Form.Label>
                 <Form.Control
                   id="email"
                   name="email"
                   type="email"
+                  className="pill-bar__input"
                   placeholder="Ingresá tu Email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  style={{
-                    borderRadius: "25px 0 0 25px",
-                    padding: "12px 24px",
-                    border: "none",
-                    fontSize: "1rem",
-                  }}
                   autoComplete="off"
                 />
-                <Button
-                  type="submit"
-                  style={{
-                    backgroundColor: "#0B5394",
-                    border: "2px solid white",
-                    borderRadius: "25px",
-                    padding: "12px 38px",
-                    fontWeight: "600",
-                    fontSize: "1rem",
-                    whiteSpace: "nowrap",
-                  }}
-                >
+                <Button type="submit" className="pill-bar__btn">
                   Suscribirse
                 </Button>
               </motion.div>
@@ -93,12 +77,6 @@ function Newsletter() {
           </Col>
         </Row>
       </Container>
-      <ToastContainer
-        position="bottom-left"
-        pauseOnHover={true}
-        theme="dark"
-        transition={Bounce}
-      />
     </section>
   );
 }
