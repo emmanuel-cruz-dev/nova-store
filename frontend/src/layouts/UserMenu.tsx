@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Dropdown, Image } from "react-bootstrap";
 import { User, ClipboardList, Heart, LogOut } from "lucide-react";
+
 import { useAuthStore } from "../stores";
 import { CustomTooltip } from "../components";
 import { hasAdminAccess } from "../utils";
@@ -60,7 +61,7 @@ function UserMenu() {
               to={`${baseRoute}/profile`}
               className="d-flex align-items-center gap-2 text-white"
             >
-              <User size={16} />
+              <User size={16} aria-hidden="true" />
               Perfil
             </Dropdown.Item>
 
@@ -69,7 +70,7 @@ function UserMenu() {
               to={`${baseRoute}/orders`}
               className="d-flex align-items-center gap-2 text-white"
             >
-              <ClipboardList size={16} />
+              <ClipboardList size={16} aria-hidden="true" />
               Mis órdenes
             </Dropdown.Item>
             <Dropdown.Item
@@ -77,7 +78,7 @@ function UserMenu() {
               to="/account/favorites"
               className="d-flex align-items-center gap-2 text-white"
             >
-              <Heart size={16} />
+              <Heart size={16} aria-hidden="true" />
               Favoritos
             </Dropdown.Item>
             <Dropdown.Divider />
@@ -90,7 +91,7 @@ function UserMenu() {
           onClick={logout}
           className="d-flex align-items-center gap-2 text-white bg-transparent border-0 w-100"
         >
-          <LogOut size={16} />
+          <LogOut size={16} aria-hidden="true" />
           Cerrar sesión
         </Dropdown.Item>
       </Dropdown.Menu>
