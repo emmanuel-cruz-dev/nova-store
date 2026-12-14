@@ -44,7 +44,7 @@ function NotFound() {
                   variant="primary"
                   className="px-4 py-2 fw-semibold rounded-pill d-flex align-items-center"
                 >
-                  <House className="me-2" size={18} />
+                  <House className="me-2" size={18} aria-hidden="true" />
                   Ir al inicio
                 </Button>
               </Link>
@@ -54,7 +54,7 @@ function NotFound() {
                 onClick={handleGoBack}
                 className="px-4 py-2 fw-semibold rounded-pill d-flex align-items-center"
               >
-                <ArrowLeft className="me-2" size={18} />
+                <ArrowLeft className="me-2" size={18} aria-hidden="true" />
                 Volver atrás
               </Button>
             </footer>
