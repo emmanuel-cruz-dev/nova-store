@@ -1,14 +1,16 @@
 import { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Container, Row, Col } from "react-bootstrap";
+
 import { useAuthStore } from "../stores";
 import {
   ProfileMainContent,
   ProfileSidebar,
   OrdersSection,
   FavoritesSection,
+  SEO,
 } from "../components";
-import { userMenuItems } from "../data/menuItems";
+import { userMenuItems, USER_SECTION_TITLES } from "../data/menuItems";
 
 function Account() {
   const { user } = useAuthStore();
@@ -35,24 +37,27 @@ function Account() {
   };
 
   return (
-    <Container
-      fluid
-      className="bg-light py-4"
-      id="account"
-      style={{ maxWidth: "1280px" }}
-    >
-      <Row>
-        <Col lg={3} className="mb-4">
-          <ProfileSidebar
-            menuItems={menuItems}
-            setActiveSection={setActiveSection}
-            activeSection={section}
-          />
-        </Col>
+    <>
+      <SEO title={USER_SECTION_TITLES[section] ?? "Mi cuenta"} noIndex />
+      <Container
+        fluid
+        className="bg-light py-4"
+        id="account"
+        style={{ maxWidth: "1280px" }}
+      >
+        <Row>
+          <Col lg={3} className="mb-4">
+            <ProfileSidebar
+              menuItems={menuItems}
+              setActiveSection={setActiveSection}
+              activeSection={section}
+            />
+          </Col>
 
-        <Col lg={9}>{renderSection()}</Col>
-      </Row>
-    </Container>
+          <Col lg={9}>{renderSection()}</Col>
+        </Row>
+      </Container>
+    </>
   );
 }
 
