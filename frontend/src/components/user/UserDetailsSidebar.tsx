@@ -1,5 +1,6 @@
 import { Offcanvas, Button, ListGroup } from "react-bootstrap";
 import { CircleUser, Mail, CalendarDays, Trash2, Shield } from "lucide-react";
+
 import { formatDateDetailed, formatRoleName } from "../../utils";
 import { UserDetailsSidebarProps } from "../../types";
 
@@ -35,6 +36,7 @@ function UserDetailsSidebar({
             <CircleUser
               className="me-3 custom__text-primary flex-shrink-0"
               size={22}
+              aria-hidden="true"
             />
             <div className="text-start">
               <small className="text-muted d-block">Nombre Completo</small>
@@ -53,7 +55,11 @@ function UserDetailsSidebar({
           </ListGroup.Item>
 
           <ListGroup.Item className="d-flex align-items-center py-3 border-0 bg-light rounded mb-2">
-            <Mail className="me-3 text-success flex-shrink-0" size={22} />
+            <Mail
+              className="me-3 text-success flex-shrink-0"
+              size={22}
+              aria-hidden="true"
+            />
             <div className="text-start">
               <small className="text-muted d-block">Correo Electrónico</small>
               <p className="text-break m-0">{user.email}</p>
@@ -64,6 +70,7 @@ function UserDetailsSidebar({
             <CalendarDays
               className="me-3 text-danger flex-shrink-0"
               size={22}
+              aria-hidden="true"
             />
             <div className="text-start">
               <small className="text-muted d-block">Registrado</small>
@@ -81,7 +88,7 @@ function UserDetailsSidebar({
             onClick={() => onDelete(user)}
             className="flex-fill"
           >
-            <Trash2 size={16} className="me-1" />
+            <Trash2 size={16} className="me-1" aria-hidden="true" />
             Eliminar
           </Button>
         </div>

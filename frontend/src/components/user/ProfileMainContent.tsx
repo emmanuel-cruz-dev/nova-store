@@ -39,7 +39,7 @@ function ProfileMainContent() {
                   </Form.Label>
                   <InputGroup hasValidation>
                     <InputGroup.Text>
-                      <User size={18} />
+                      <User size={18} aria-hidden="true" />
                     </InputGroup.Text>
                     <Form.Control
                       id="firstName"
@@ -63,7 +63,7 @@ function ProfileMainContent() {
                   </Form.Label>
                   <InputGroup hasValidation>
                     <InputGroup.Text>
-                      <User size={18} />
+                      <User size={18} aria-hidden="true" />
                     </InputGroup.Text>
                     <Form.Control
                       id="lastName"
@@ -87,7 +87,7 @@ function ProfileMainContent() {
                   </Form.Label>
                   <InputGroup hasValidation>
                     <InputGroup.Text>
-                      <Mail size={18} />
+                      <Mail size={18} aria-hidden="true" />
                     </InputGroup.Text>
                     <Form.Control
                       id="email"

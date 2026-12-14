@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Card, Button } from "react-bootstrap";
 import { Trash2, AlertTriangle } from "lucide-react";
+
 import { useAccountDeletion } from "../../hooks";
 import AccountDeletionModal from "./AccountDeletionModal";
 
@@ -44,7 +45,7 @@ function AccountDeletionSection({
         <Card.Body>
           <div className="d-flex align-items-start gap-3">
             <figure className="text-danger mt-1">
-              <AlertTriangle size={24} />
+              <AlertTriangle size={24} aria-hidden="true" />
             </figure>
             <div className="flex-grow-1">
               <h5 className="text-danger mb-2">Zona de Peligro</h5>
@@ -60,7 +61,7 @@ function AccountDeletionSection({
               onClick={handleOpenModal}
               className="d-flex align-items-center justify-content-center gap-2 px-4 py-2"
             >
-              <Trash2 size={18} />
+              <Trash2 size={18} aria-hidden="true" />
               Eliminar mi cuenta
             </Button>
           </div>

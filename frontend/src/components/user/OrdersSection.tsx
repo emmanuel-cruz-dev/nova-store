@@ -69,7 +69,7 @@ function OrdersSection({ userId }: { userId: number }) {
                         </div>
 
                         <small className="text-muted d-flex align-items-center gap-1 mt-2">
-                          <Calendar size={14} />
+                          <Calendar size={14} aria-hidden="true" />
                           {formatDateDetailed(order.createdAt)}
                         </small>
 
@@ -85,12 +85,20 @@ function OrdersSection({ userId }: { userId: number }) {
                             >
                               {isDeleting ? (
                                 <>
-                                  <Spinner className="me-2" size="sm" />
+                                  <Spinner
+                                    className="me-2"
+                                    size="sm"
+                                    aria-hidden="true"
+                                  />
                                   Cancelando...
                                 </>
                               ) : (
                                 <>
-                                  <Trash2 size={16} className="me-2 mb-1" />
+                                  <Trash2
+                                    size={16}
+                                    className="me-2 mb-1"
+                                    aria-hidden="true"
+                                  />
                                   Cancelar orden
                                 </>
                               )}

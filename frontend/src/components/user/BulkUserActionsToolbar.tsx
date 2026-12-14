@@ -1,5 +1,6 @@
 import { Button, Badge } from "react-bootstrap";
 import { X, Trash2, UserCog } from "lucide-react";
+
 import { useAuthStore } from "../../stores";
 import { isSuperAdmin } from "../../utils";
 import { BulkUserActionsToolbarProps } from "../../types";
@@ -42,7 +43,7 @@ function BulkUserActionsToolbar({
               disabled={isProcessing}
               className="d-flex align-items-center gap-1"
             >
-              <UserCog size={16} />
+              <UserCog size={16} aria-hidden="true" />
               Cambiar Rol
             </Button>
           )}
@@ -54,7 +55,7 @@ function BulkUserActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1"
           >
-            <Trash2 size={16} />
+            <Trash2 size={16} aria-hidden="true" />
             Eliminar
           </Button>
 
@@ -65,7 +66,7 @@ function BulkUserActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1 custom__text-muted"
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
             Cancelar
           </Button>
         </div>

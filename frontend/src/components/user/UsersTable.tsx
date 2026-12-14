@@ -219,7 +219,7 @@ function UsersTable() {
         <EmptySection
           title="Aún no hay usuarios registrados"
           message="Cuando los usuarios se registren, aparecerán listados aquí."
-          icon={<Users size={56} className="text-white" />}
+          icon={<Users size={56} className="text-white" aria-hidden="true" />}
           showButton={false}
         />
       )}
@@ -247,7 +247,7 @@ function UsersTable() {
             className="text-muted d-flex align-items-center gap-1 mt-3"
             style={{ lineHeight: 1 }}
           >
-            <Info size={15} />
+            <Info size={15} aria-hidden="true" />
             Los usuarios con rol <strong>{roleName}</strong> no se muestran en
             esta tabla
           </small>

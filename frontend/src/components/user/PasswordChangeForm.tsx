@@ -1,5 +1,6 @@
-import { Eye, EyeOff, Lock } from "lucide-react";
 import { Row, Col, Card, Button, Form, InputGroup } from "react-bootstrap";
+import { Eye, EyeOff, Lock } from "lucide-react";
+
 import { usePasswordChange } from "../../hooks";
 import { PasswordChangeFormProps } from "../../types";
 import { passwordFields } from "../../data/passwordFields";
@@ -30,7 +31,7 @@ function PasswordChangeForm({ onPasswordChanged }: PasswordChangeFormProps) {
                   </Form.Label>
                   <InputGroup hasValidation>
                     <InputGroup.Text>
-                      <Lock size={18} />
+                      <Lock size={18} aria-hidden="true" />
                     </InputGroup.Text>
                     <Form.Control
                       id={name}

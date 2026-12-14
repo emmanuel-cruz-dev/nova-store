@@ -52,7 +52,9 @@ function AdminOrdersTable() {
         <EmptySection
           title="No hay órdenes registradas"
           message="Cuando los usuarios completen pedidos, aparecerán aquí para su gestión."
-          icon={<Clipboard size={56} className="text-white" />}
+          icon={
+            <Clipboard size={56} className="text-white" aria-hidden="true" />
+          }
           showButton={false}
         />
       ) : (
@@ -79,15 +81,15 @@ function AdminOrdersTable() {
 
                       <ul className="d-flex flex-wrap gap-3 custom__text-muted small p-0">
                         <li className="d-flex align-items-center gap-1">
-                          <Calendar size={14} />
+                          <Calendar size={14} aria-hidden="true" />
                           {formatDateDetailed(order.createdAt)}
                         </li>
                         <li className="d-flex align-items-center gap-1">
-                          <User size={14} />
+                          <User size={14} aria-hidden="true" />
                           {order.userName || "Cliente"}
                         </li>
                         <li className="d-flex align-items-center gap-1">
-                          <Mail size={14} />
+                          <Mail size={14} aria-hidden="true" />
                           {order.userEmail || "Sin email"}
                         </li>
                       </ul>
@@ -100,7 +102,11 @@ function AdminOrdersTable() {
 
                       {updatingOrderId === order.id ? (
                         <div className="d-flex align-items-center gap-2 mt-1 custom__text-muted small">
-                          <Spinner animation="border" size="sm" />
+                          <Spinner
+                            animation="border"
+                            size="sm"
+                            aria-hidden="true"
+                          />
                           Actualizando estado...
                         </div>
                       ) : (

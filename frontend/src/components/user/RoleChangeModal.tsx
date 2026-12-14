@@ -1,6 +1,7 @@
 import { useState, FormEvent } from "react";
 import { Modal, Button, Form, Alert } from "react-bootstrap";
 import { UserCog } from "lucide-react";
+
 import { useAuthStore } from "../../stores";
 import { getAssignableRoles, formatRoleName } from "../../utils";
 import { RoleChangeModalProps, UserRole } from "../../types";
@@ -29,7 +30,7 @@ export function RoleChangeModal({
     <Modal show={show} onHide={onHide} centered>
       <Modal.Header closeButton>
         <Modal.Title className="d-flex align-items-center gap-2">
-          <UserCog size={24} />
+          <UserCog size={24} aria-hidden="true" />
           Cambiar Rol de Usuarios
         </Modal.Title>
       </Modal.Header>

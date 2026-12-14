@@ -7,6 +7,7 @@ import {
   Placeholder,
 } from "react-bootstrap";
 import { Calendar, Search, User, X } from "lucide-react";
+
 import { useAuthStore } from "../../stores";
 import { isSuperAdmin } from "../../utils";
 import {
@@ -43,7 +44,7 @@ function UsersFilters({
           </Form.Label>
           <InputGroup>
             <InputGroup.Text>
-              <Search size={18} />
+              <Search size={18} aria-hidden="true" />
             </InputGroup.Text>
             <Form.Control
               id="search"
@@ -62,7 +63,7 @@ function UsersFilters({
             </Form.Label>
             <InputGroup>
               <InputGroup.Text>
-                <User size={18} />
+                <User size={18} aria-hidden="true" />
               </InputGroup.Text>
               <Form.Select
                 id="role"
@@ -83,7 +84,7 @@ function UsersFilters({
           </Form.Label>
           <InputGroup>
             <InputGroup.Text>
-              <Calendar size={18} />
+              <Calendar size={18} aria-hidden="true" />
             </InputGroup.Text>
             <Form.Select
               id="date"
@@ -123,7 +124,7 @@ function UsersFilters({
               onClick={clearFilters}
               className="w-100 d-flex align-items-center justify-content-center gap-2 custom__text-muted"
             >
-              <X size={16} />
+              <X size={16} aria-hidden="true" />
               Limpiar filtros
             </Button>
           </Col>

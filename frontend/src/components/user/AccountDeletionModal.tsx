@@ -1,5 +1,6 @@
 import { Modal, Form, Alert, InputGroup, Button } from "react-bootstrap";
 import { AlertTriangle, Lock, Eye, EyeOff, Pencil } from "lucide-react";
+
 import { AccountDeletionModalProps } from "../../types";
 
 function AccountDeletionModal({
@@ -23,7 +24,7 @@ function AccountDeletionModal({
     >
       <Modal.Header closeButton={!isDeleting}>
         <Modal.Title className="text-danger d-flex align-items-center gap-2">
-          <AlertTriangle size={24} />
+          <AlertTriangle size={24} aria-hidden="true" />
           Confirmar eliminación de cuenta
         </Modal.Title>
       </Modal.Header>
@@ -40,7 +41,7 @@ function AccountDeletionModal({
             </Form.Label>
             <InputGroup hasValidation>
               <InputGroup.Text>
-                <Pencil size={18} />
+                <Pencil size={18} aria-hidden="true" />
               </InputGroup.Text>
               <Form.Control
                 id="confirmText"
@@ -61,7 +62,7 @@ function AccountDeletionModal({
             <Form.Label htmlFor="password">Ingresa tu contraseña</Form.Label>
             <InputGroup hasValidation>
               <InputGroup.Text>
-                <Lock size={18} />
+                <Lock size={18} aria-hidden="true" />
               </InputGroup.Text>
               <Form.Control
                 id="password"
