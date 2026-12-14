@@ -38,7 +38,7 @@ function BulkCategoryActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1"
           >
-            <CheckCircle2 size={16} />
+            <CheckCircle2 size={16} aria-hidden="true" />
             Activar
           </Button>
 
@@ -49,7 +49,7 @@ function BulkCategoryActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1"
           >
-            <XCircle size={16} />
+            <XCircle size={16} aria-hidden="true" />
             Desactivar
           </Button>
 
@@ -60,7 +60,7 @@ function BulkCategoryActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1"
           >
-            <Trash2 size={16} />
+            <Trash2 size={16} aria-hidden="true" />
             Eliminar
           </Button>
 
@@ -71,7 +71,7 @@ function BulkCategoryActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1 custom__text-muted"
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
             Cancelar
           </Button>
         </div>

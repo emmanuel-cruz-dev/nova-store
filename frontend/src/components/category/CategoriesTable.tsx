@@ -168,7 +168,7 @@ function CategoriesTable() {
           className="btn btn-primary mb-5 px-4 d-flex align-items-center gap-2"
           onClick={handleModalShow}
         >
-          <TagPlus size={16} />
+          <TagPlus size={16} aria-hidden="true" />
           Crear categoría
         </button>
       </div>
@@ -215,7 +215,7 @@ function CategoriesTable() {
         <EmptySection
           title="Aún no hay categorías registradas"
           message="Crea categorías para organizar y clasificar los productos de tu tienda."
-          icon={<Tags size={56} className="text-white" />}
+          icon={<Tags size={56} className="text-white" aria-hidden="true" />}
           showButton={false}
         />
       )}
@@ -251,7 +251,7 @@ function CategoriesTable() {
               className="text-muted d-flex align-items-center gap-1 mt-3"
               style={{ lineHeight: 1 }}
             >
-              <Info size={15} />
+              <Info size={15} aria-hidden="true" />
               Las categorías <strong>inactivas</strong> no se muestran a los
               clientes
             </small>

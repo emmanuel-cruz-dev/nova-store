@@ -32,7 +32,7 @@ function CategoryDeleteModal({
     <Modal show={show} onHide={onClose} centered>
       <Modal.Header closeButton>
         <Modal.Title className="d-flex align-items-center gap-2">
-          <Trash2 size={20} className="text-danger" />
+          <Trash2 size={20} className="text-danger" aria-hidden="true" />
           {isPermanentAction
             ? "Eliminar Categoría Permanentemente"
             : "Desactivar Categoría"}
@@ -48,7 +48,11 @@ function CategoryDeleteModal({
 
         {hasProducts && (
           <Alert variant="warning" className="d-flex align-items-start gap-2">
-            <AlertTriangle size={18} className="flex-shrink-0 mt-1" />
+            <AlertTriangle
+              size={18}
+              className="flex-shrink-0 mt-1"
+              aria-hidden="true"
+            />
             <div>
               Esta categoría tiene{" "}
               <strong>
@@ -58,7 +62,8 @@ function CategoryDeleteModal({
                   : "productos asociados"}
               </strong>
               . No puede eliminarse permanentemente hasta reasignar esos
-              productos, pero {isInactive ? "ya está inactiva" : "puedes desactivarla"}.
+              productos, pero{" "}
+              {isInactive ? "ya está inactiva" : "puedes desactivarla"}.
             </div>
           </Alert>
         )}
@@ -91,7 +96,7 @@ function CategoryDeleteModal({
           onClick={() => onConfirm(isPermanentAction)}
           disabled={loading || isBlocked}
         >
-          <Trash2 size={16} className="me-1" />
+          <Trash2 size={16} className="me-1" aria-hidden="true" />
           {loading
             ? "Procesando..."
             : isPermanentAction
@@ -104,4 +109,3 @@ function CategoryDeleteModal({
 }
 
 export default CategoryDeleteModal;
-

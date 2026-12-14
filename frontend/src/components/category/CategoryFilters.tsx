@@ -20,12 +20,15 @@ function CategoryFilters({
   return (
     <Row className="g-3 align-items-end">
       <Col md={6} lg={5}>
-        <Form.Label htmlFor="category-search" className="mb-1 small fw-semibold">
+        <Form.Label
+          htmlFor="category-search"
+          className="mb-1 small fw-semibold"
+        >
           Buscar categoría
         </Form.Label>
         <InputGroup>
           <InputGroup.Text>
-            <Search size={18} />
+            <Search size={18} aria-hidden="true" />
           </InputGroup.Text>
           <Form.Control
             id="category-search"
@@ -38,7 +41,10 @@ function CategoryFilters({
       </Col>
 
       <Col md={6} lg={3}>
-        <Form.Label htmlFor="category-status" className="mb-1 small fw-semibold">
+        <Form.Label
+          htmlFor="category-status"
+          className="mb-1 small fw-semibold"
+        >
           Estado
         </Form.Label>
         <Form.Select
@@ -81,7 +87,7 @@ function CategoryFilters({
             onClick={clearFilters}
             className="w-100 d-flex align-items-center justify-content-center gap-2"
           >
-            <X size={16} /> Limpiar filtros
+            <X size={16} aria-hidden="true" /> Limpiar filtros
           </Button>
         </Col>
       )}
@@ -90,4 +96,3 @@ function CategoryFilters({
 }
 
 export default CategoryFilters;
-
