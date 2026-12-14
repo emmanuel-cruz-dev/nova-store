@@ -100,7 +100,7 @@ const CartItem = ({ product, index }: CartItemProps) => {
             onClick={() => handleRemoveFromCart(product)}
             className="text-danger p-0 text-decoration-none"
           >
-            <Trash2 size={18} className="me-1" />
+            <Trash2 size={18} className="me-1" aria-hidden="true" />
             Eliminar
           </Button>
         </Col>

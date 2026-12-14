@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Card, Button } from "react-bootstrap";
 import { ShoppingBag } from "lucide-react";
+
 import { useAuthStore } from "../../stores";
 
 function EmptyCartCard() {
@@ -9,7 +10,11 @@ function EmptyCartCard() {
   return (
     <Card className="shadow-sm border-0 text-center py-5">
       <Card.Body>
-        <ShoppingBag size={64} className="custom__text-muted mb-3" />
+        <ShoppingBag
+          size={64}
+          className="custom__text-muted mb-3"
+          aria-hidden="true"
+        />
         <h2
           className="mb-1 custom__text-primary"
           style={{ fontSize: "1.5rem" }}

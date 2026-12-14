@@ -126,7 +126,7 @@ function OrderSummary() {
                   size="sm"
                   className="w-100"
                 >
-                  <ArrowLeft size={16} className="me-2" />
+                  <ArrowLeft size={16} className="me-2" aria-hidden="true" />
                   Seguir comprando
                 </Button>
               </Link>
