@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 
 import { useProductById, useProductsByCategory } from "../hooks";
-import { ProductSlideList, ProductDetailsCard } from "../components";
+import { ProductSlideList, ProductDetailsCard, SEO } from "../components";
 
 function Product() {
   const { id } = useParams();
@@ -15,20 +15,27 @@ function Product() {
   } = useProductsByCategory(productCategory || undefined);
 
   return (
-    <section className="mb-4">
-      <ProductDetailsCard product={product} isLoading={loading} />
-      {productCategory && (
-        <article>
-          <ProductSlideList
-            eyebrow="También te puede interesar"
-            heading="Productos Relacionados"
-            products={products}
-            loading={isProductsLoading}
-            error={error}
-          />
-        </article>
-      )}
-    </section>
+    <>
+      <SEO
+        title={product?.name ?? "Detalle de producto"}
+        description={product?.description?.slice(0, 155)}
+        image={product?.image}
+      />
+      <section className="mb-4">
+        <ProductDetailsCard product={product} isLoading={loading} />
+        {productCategory && (
+          <article>
+            <ProductSlideList
+              eyebrow="También te puede interesar"
+              heading="Productos Relacionados"
+              products={products}
+              loading={isProductsLoading}
+              error={error}
+            />
+          </article>
+        )}
+      </section>
+    </>
   );
 }
 
