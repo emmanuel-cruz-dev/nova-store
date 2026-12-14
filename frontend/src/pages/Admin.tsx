@@ -10,8 +10,9 @@ import {
   AdminOrdersTable,
   Dashboard,
   CategoriesTable,
+  SEO,
 } from "../components";
-import { adminMenuItems } from "../data/menuItems";
+import { adminMenuItems, ADMIN_SECTION_TITLES } from "../data/menuItems";
 
 function Admin() {
   const { section = "dashboard" } = useParams();
@@ -43,24 +44,31 @@ function Admin() {
   };
 
   return (
-    <Container
-      fluid
-      className="bg-light py-4"
-      id="admin"
-      style={{ maxWidth: "1280px" }}
-    >
-      <Row>
-        <Col lg={3} className="mb-4">
-          <ProfileSidebar
-            menuItems={menuItems}
-            setActiveSection={setActiveSection}
-            activeSection={section}
-          />
-        </Col>
+    <>
+      <SEO
+        title={ADMIN_SECTION_TITLES[section] ?? "Panel de control"}
+        noIndex
+      />
 
-        <Col lg={9}>{renderSection()}</Col>
-      </Row>
-    </Container>
+      <Container
+        fluid
+        className="bg-light py-4"
+        id="admin"
+        style={{ maxWidth: "1280px" }}
+      >
+        <Row>
+          <Col lg={3} className="mb-4">
+            <ProfileSidebar
+              menuItems={menuItems}
+              setActiveSection={setActiveSection}
+              activeSection={section}
+            />
+          </Col>
+
+          <Col lg={9}>{renderSection()}</Col>
+        </Row>
+      </Container>
+    </>
   );
 }
 
