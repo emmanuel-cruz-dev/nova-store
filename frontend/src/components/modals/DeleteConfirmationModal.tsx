@@ -1,5 +1,6 @@
 import { Modal, Button } from "react-bootstrap";
 import { Trash2 } from "lucide-react";
+
 import { DeleteConfirmationModalProps } from "../../types";
 
 function DeleteConfirmationModal({
@@ -26,7 +27,7 @@ function DeleteConfirmationModal({
           Cancelar
         </Button>
         <Button variant="danger" onClick={onConfirm} disabled={loading}>
-          <Trash2 size={16} className="me-1" />
+          <Trash2 size={16} className="me-1" aria-hidden="true" />
           {loading ? "Eliminando..." : "Eliminar"}
         </Button>
       </Modal.Footer>

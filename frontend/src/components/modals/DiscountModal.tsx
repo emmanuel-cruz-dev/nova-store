@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Form, InputGroup } from "react-bootstrap";
 import { Tag, Percent, DollarSign } from "lucide-react";
+
 import ActionModal from "./ActionModal";
 import { DiscountModalProps, DiscountType } from "../../types";
 
@@ -47,9 +48,9 @@ export function DiscountModal({
         <InputGroup>
           <InputGroup.Text>
             {type === "percentage" ? (
-              <Percent size={18} />
+              <Percent size={18} aria-hidden="true" />
             ) : (
-              <DollarSign size={18} />
+              <DollarSign size={18} aria-hidden="true" />
             )}
           </InputGroup.Text>
           <Form.Control

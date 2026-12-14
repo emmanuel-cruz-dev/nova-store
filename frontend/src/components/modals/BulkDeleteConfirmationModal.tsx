@@ -20,7 +20,7 @@ function BulkDeleteConfirmationModal({
     <Modal show={show} onHide={onHide} centered>
       <Modal.Header closeButton>
         <Modal.Title className="text-danger d-flex align-items-center gap-2">
-          <Trash2 size={24} />
+          <Trash2 size={24} aria-hidden="true" />
           Confirmar Eliminación
         </Modal.Title>
       </Modal.Header>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Form, InputGroup } from "react-bootstrap";
 import { TrendingUp, Percent } from "lucide-react";
+
 import ActionModal from "./ActionModal";
 import { PriceAdjustmentModalProps, AdjustmentType } from "../../types";
 
@@ -41,7 +42,7 @@ function PriceAdjustmentModal({
         <Form.Label htmlFor="value">Porcentaje</Form.Label>
         <InputGroup>
           <InputGroup.Text>
-            <Percent size={18} />
+            <Percent size={18} aria-hidden="true" />
           </InputGroup.Text>
           <Form.Control
             id="value"

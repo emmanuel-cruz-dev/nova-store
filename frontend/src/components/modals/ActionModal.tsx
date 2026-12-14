@@ -1,5 +1,6 @@
-import { FormEvent } from "react";
+import { SubmitEvent } from "react";
 import { Modal, Button, Form, Alert } from "react-bootstrap";
+
 import { ActionModalProps } from "../../types";
 
 function ActionModal({
@@ -14,7 +15,7 @@ function ActionModal({
   children,
   isValid,
 }: ActionModalProps) {
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: SubmitEvent) => {
     e.preventDefault();
     onSubmit();
   };
@@ -23,7 +24,7 @@ function ActionModal({
     <Modal show={show} onHide={onHide} centered>
       <Modal.Header closeButton>
         <Modal.Title className="d-flex align-items-center gap-2">
-          <Icon size={24} />
+          <Icon size={24} aria-hidden="true" />
           {title}
         </Modal.Title>
       </Modal.Header>
