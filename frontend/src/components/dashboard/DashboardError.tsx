@@ -1,5 +1,6 @@
 import { Container, Alert, Button } from "react-bootstrap";
 import { RefreshCw } from "lucide-react";
+
 import { useDashboard } from "../../hooks";
 
 function DashboardError() {
@@ -13,7 +14,7 @@ function DashboardError() {
           No se pudieron cargar las estadísticas. Por favor, intenta nuevamente.
         </p>
         <Button variant="outline-danger" size="sm" onClick={() => refresh()}>
-          <RefreshCw size={16} className="me-1" />
+          <RefreshCw size={16} className="me-1" aria-hidden="true" />
           Reintentar
         </Button>
       </Alert>

@@ -47,7 +47,7 @@ function Dashboard() {
           className="mb-5 px-4 d-flex align-items-center gap-2"
           onClick={() => refresh()}
         >
-          <RefreshCw size={16} />
+          <RefreshCw size={16} aria-hidden="true" />
           Actualizar
         </Button>
       </div>
