@@ -46,7 +46,7 @@ const ProductDetailsCard = ({
               ease: "easeInOut",
             }}
           >
-            <ArrowLeft size={20} />
+            <ArrowLeft size={20} aria-hidden="true" />
           </motion.div>
           Ir a la tienda
         </Link>

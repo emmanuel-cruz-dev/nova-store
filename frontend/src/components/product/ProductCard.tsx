@@ -2,6 +2,7 @@ import { MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { Card, Button, Row, Col } from "react-bootstrap";
 import { Heart, ShoppingCart } from "lucide-react";
+
 import { useAuthStore, useFavoritesStore } from "../../stores";
 import { useProductCard } from "../../hooks";
 import { ProductCardSkeleton, CustomTooltip } from "../index";
@@ -114,7 +115,7 @@ function ProductCard(props: ProductCardProps) {
                 className="d-inline-flex justify-content-center align-items-center gap-2 w-100"
                 onClick={() => handleAddToCartClick(1)}
               >
-                <ShoppingCart size={20} />
+                <ShoppingCart size={20} aria-hidden="true" />
                 Agregar
               </Button>
             )}

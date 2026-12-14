@@ -8,7 +8,7 @@ function ProductsTableInfo() {
         className="text-muted d-flex align-items-center gap-1 mt-1"
         style={{ lineHeight: 1 }}
       >
-        <Info size={15} />
+        <Info size={15} aria-hidden="true" />
         Los productos <strong>inactivos</strong> no se muestran a los clientes
       </small>
 

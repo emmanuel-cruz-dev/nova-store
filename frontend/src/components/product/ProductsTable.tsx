@@ -196,7 +196,7 @@ function ProductsTable() {
           className="btn btn-primary mb-5 px-4 d-flex align-items-center gap-2"
           onClick={handleModalShow}
         >
-          <PackagePlus size={16} />
+          <PackagePlus size={16} aria-hidden="true" />
           Crear producto
         </button>
       </div>
@@ -250,7 +250,7 @@ function ProductsTable() {
         <EmptySection
           title="Tu catálogo está vacío"
           message="Agrega productos para empezar a vender y gestionar tu tienda desde el panel de control."
-          icon={<Package size={56} className="text-white" />}
+          icon={<Package size={56} className="text-white" aria-hidden="true" />}
           showButton={false}
         />
       )}

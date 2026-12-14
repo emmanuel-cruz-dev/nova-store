@@ -50,7 +50,7 @@ const ProductInfoCard = ({ product }: ProductItemProps) => {
               variant="primary"
               className="d-inline-flex justify-content-center align-items-center gap-2 w-100"
             >
-              <LogIn size={20} />
+              <LogIn size={20} aria-hidden="true" />
               Inicia sesión para añadir al carrito
             </Button>
           </Link>

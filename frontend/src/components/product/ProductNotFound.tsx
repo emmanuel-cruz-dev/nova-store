@@ -10,7 +10,7 @@ function ProductNotFound() {
           to="/products"
           className="text-decoration-none custom__text-muted d-flex align-items-center gap-2"
         >
-          <ArrowLeft size={20} />
+          <ArrowLeft size={20} aria-hidden="true" />
           Volver a la tienda
         </Link>
       </header>

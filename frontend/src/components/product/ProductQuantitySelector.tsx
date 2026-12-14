@@ -1,5 +1,6 @@
 import { Row, Col, Button, InputGroup, Form } from "react-bootstrap";
 import { ShoppingCart, Plus, Minus } from "lucide-react";
+
 import { ProductQuantitySelectorProps } from "../../types";
 
 const ProductQuantitySelector = ({
@@ -14,7 +15,7 @@ const ProductQuantitySelector = ({
   if (stock <= 0) {
     return (
       <Button variant="outline-secondary" className="w-100 py-2" disabled>
-        <ShoppingCart size={20} className="me-2" />
+        <ShoppingCart size={20} className="me-2" aria-hidden="true" />
         Sin stock
       </Button>
     );
@@ -61,7 +62,7 @@ const ProductQuantitySelector = ({
           onClick={onAddToCart}
           disabled={isAddingToCart}
         >
-          <ShoppingCart size={20} className="me-2" />
+          <ShoppingCart size={20} className="me-2" aria-hidden="true" />
           {isAddingToCart ? "Agregando..." : `Agregar al carrito (${quantity})`}
         </Button>
       </Col>

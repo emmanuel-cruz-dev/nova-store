@@ -51,7 +51,11 @@ function ProductSlideList({
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <PackageOpen size={48} className="text-muted mb-3" />
+          <PackageOpen
+            size={48}
+            className="text-muted mb-3"
+            aria-hidden="true"
+          />
           <h3 className="h5 mb-2">Todavía no hay productos disponibles</h3>
           <p className="text-muted mb-0">
             Estamos preparando novedades. ¡Volvé pronto!
@@ -126,7 +130,7 @@ function ProductSlideList({
                   ease: "easeInOut",
                 }}
               >
-                <ArrowRight size={20} />
+                <ArrowRight size={20} aria-hidden="true" />
               </motion.div>
             </Button>
           </Link>

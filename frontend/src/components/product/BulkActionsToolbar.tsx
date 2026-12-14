@@ -8,6 +8,7 @@ import {
   PackageCheck,
   PackageX,
 } from "lucide-react";
+
 import { BulkActionsToolbarProps } from "../../types";
 
 function BulkActionsToolbar({
@@ -48,7 +49,7 @@ function BulkActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1"
           >
-            <PackageCheck size={16} />
+            <PackageCheck size={16} aria-hidden="true" />
             Activar
           </Button>
 
@@ -59,7 +60,7 @@ function BulkActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1"
           >
-            <PackageX size={16} />
+            <PackageX size={16} aria-hidden="true" />
             Desactivar
           </Button>
 
@@ -70,7 +71,7 @@ function BulkActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1"
           >
-            <Package size={16} />
+            <Package size={16} aria-hidden="true" />
             Ajustar Stock
           </Button>
 
@@ -81,7 +82,7 @@ function BulkActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1"
           >
-            <Tag size={16} />
+            <Tag size={16} aria-hidden="true" />
             Aplicar Descuento
           </Button>
 
@@ -92,7 +93,7 @@ function BulkActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1"
           >
-            <TrendingUp size={16} />
+            <TrendingUp size={16} aria-hidden="true" />
             Ajustar Precios
           </Button>
 
@@ -103,7 +104,7 @@ function BulkActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1"
           >
-            <Trash2 size={16} />
+            <Trash2 size={16} aria-hidden="true" />
             Eliminar
           </Button>
 
@@ -114,7 +115,7 @@ function BulkActionsToolbar({
             disabled={isProcessing}
             className="d-flex align-items-center gap-1 custom__text-muted"
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
             Cancelar
           </Button>
         </div>

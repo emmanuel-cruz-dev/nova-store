@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Container, Card, Row, Col, Placeholder } from "react-bootstrap";
 import { ArrowLeft } from "lucide-react";
+
 import { useAuthStore } from "../../stores";
 import HighlightedFeatures from "../home/HighlightedFeatures";
 import { highlightedFeatures } from "../../data/highlightedFeatures";
@@ -15,7 +16,7 @@ function ProductDetailsCardSkeleton() {
           to="/products"
           className="text-decoration-none custom__text-muted d-inline-flex align-items-center gap-2"
         >
-          <ArrowLeft size={20} />
+          <ArrowLeft size={20} aria-hidden="true" />
           Ir a la tienda
         </Link>
       </header>

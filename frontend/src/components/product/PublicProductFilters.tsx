@@ -25,7 +25,7 @@ function PublicProductFilters({
           </Form.Label>
           <InputGroup>
             <InputGroup.Text>
-              <Search size={18} />
+              <Search size={18} aria-hidden="true" />
             </InputGroup.Text>
             <Form.Control
               id="search"
@@ -44,7 +44,7 @@ function PublicProductFilters({
           </Form.Label>
           <InputGroup>
             <InputGroup.Text>
-              <DollarSign size={18} />
+              <DollarSign size={18} aria-hidden="true" />
             </InputGroup.Text>
             <Form.Control
               id="minPrice"
@@ -64,7 +64,7 @@ function PublicProductFilters({
           </Form.Label>
           <InputGroup>
             <InputGroup.Text>
-              <DollarSign size={18} />
+              <DollarSign size={18} aria-hidden="true" />
             </InputGroup.Text>
             <Form.Control
               id="maxPrice"
@@ -85,7 +85,7 @@ function PublicProductFilters({
               onClick={clearFilters}
               className="w-100 d-flex align-items-center justify-content-center gap-2"
             >
-              <X size={16} />
+              <X size={16} aria-hidden="true" />
               Limpiar filtros
             </Button>
           </Col>
