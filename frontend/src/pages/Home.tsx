@@ -9,6 +9,7 @@ import {
   Newsletter,
   Categories,
   FAQs,
+  SEO,
 } from "../components";
 
 function Home() {
@@ -17,6 +18,7 @@ function Home() {
 
   return (
     <>
+      <SEO title="Inicio" />
       <SearchBar />
       {loadingBannerSlides ? (
         <BannerCarouselSkeleton />
