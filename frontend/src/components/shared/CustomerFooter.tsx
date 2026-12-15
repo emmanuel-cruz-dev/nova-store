@@ -72,7 +72,11 @@ function CustomerFooter() {
         <Col md={6} lg={4} xl={2} className="d-none d-md-block">
           <p className="fw-bold mb-3">Atención al cliente</p>
           <div className="d-flex align-items-center mb-3">
-            <Phone size={18} className="me-2 text-primary flex-shrink-0" />
+            <Phone
+              size={18}
+              className="me-2 text-primary flex-shrink-0"
+              aria-hidden="true"
+            />
             <div className="small mb-0">
               <div className="fw-medium">0800 122 0338</div>
               <div className="custom__text-bg-dark">Línea gratuita</div>
@@ -80,7 +84,11 @@ function CustomerFooter() {
           </div>
 
           <div className="d-flex align-items-center mb-3">
-            <Clock size={18} className="me-2 text-primary flex-shrink-0" />
+            <Clock
+              size={18}
+              className="me-2 text-primary flex-shrink-0"
+              aria-hidden="true"
+            />
             <div className="small mb-0">
               <div>Lun a Vier 9 a 18 hs</div>
               <div>Sábados 9 a 13 hs</div>
@@ -91,14 +99,22 @@ function CustomerFooter() {
         <Col lg={4} xl={2} className="d-none d-lg-block">
           <p className="fw-bold mb-3">Venta telefónica</p>
           <div className="d-flex align-items-center mb-3">
-            <Phone size={18} className="me-2 text-primary flex-shrink-0" />
+            <Phone
+              size={18}
+              className="me-2 text-primary flex-shrink-0"
+              aria-hidden="true"
+            />
             <div className="small mb-0">
               <div className="fw-medium">0810 333 8700</div>
               <div className="custom__text-bg-dark">Línea nacional</div>
             </div>
           </div>
           <div className="d-flex align-items-center mb-3">
-            <Clock size={18} className="me-2 text-primary flex-shrink-0" />
+            <Clock
+              size={18}
+              className="me-2 text-primary flex-shrink-0"
+              aria-hidden="true"
+            />
             <div className="small mb-0">
               <div>Lun a Miér 8 a 23 hs</div>
               <div>Jue a Vier 8 a 20 hs</div>
@@ -109,14 +125,22 @@ function CustomerFooter() {
         <Col xl={2} className="d-none d-xl-block">
           <p className="fw-bold mb-3">Servicios a empresas</p>
           <div className="d-flex align-items-center mb-3">
-            <Building size={18} className="me-2 text-primary flex-shrink-0" />
+            <Building
+              size={18}
+              className="me-2 text-primary flex-shrink-0"
+              aria-hidden="true"
+            />
             <div className="small mb-0">
               <div className="fw-medium">Ventas corporativas</div>
               <div className="custom__text-bg-dark">Soluciones de ventas</div>
             </div>
           </div>
           <div className="d-flex align-items-center mb-3">
-            <Mail size={18} className="me-2 text-primary flex-shrink-0" />
+            <Mail
+              size={18}
+              className="me-2 text-primary flex-shrink-0"
+              aria-hidden="true"
+            />
             <div className="small mb-0">
               <div className="fw-medium">empresas@tienda.com</div>
               <div className="custom__text-bg-dark">Contacto directo</div>
