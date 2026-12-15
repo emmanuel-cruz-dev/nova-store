@@ -36,7 +36,9 @@ const CategoryRow = ({
         <div
           className="spinner-border spinner-border-sm text-primary"
           role="status"
-        />
+        >
+          <span className="visually-hidden">Procesando {category.name}...</span>
+        </div>
       ) : (
         <Form.Check
           id={`select-category-${category.id}`}
@@ -62,7 +64,7 @@ const CategoryRow = ({
             className="rounded bg-light border d-inline-flex align-items-center justify-content-center flex-shrink-0 text-muted"
             style={{ width: "36px", height: "36px" }}
           >
-            <Tag size={16} />
+            <Tag size={16} aria-hidden="true" />
           </span>
         )}
         <div style={{ minWidth: 0 }}>
@@ -104,8 +106,9 @@ const CategoryRow = ({
           onClick={() => onEdit(category.id)}
           className="btn btn-secondary me-2 d-inline-flex align-items-center justify-content-center rounded-circle"
           style={{ width: "40px", height: "40px", padding: 0 }}
+          aria-label={`Editar ${category.name}`}
         >
-          <Pencil size={18} />
+          <Pencil size={18} aria-hidden="true" />
         </button>
       </CustomTooltip>
 
@@ -117,11 +120,12 @@ const CategoryRow = ({
             disabled={isRestoring}
             className="btn btn-outline-success me-2 d-inline-flex align-items-center justify-content-center rounded-circle"
             style={{ width: "40px", height: "40px", padding: 0 }}
+            aria-label={`Restaurar ${category.name}`}
           >
             {isRestoring ? (
-              <Spinner animation="border" size="sm" />
+              <Spinner animation="border" size="sm" aria-hidden="true" />
             ) : (
-              <RotateCcw size={18} />
+              <RotateCcw size={18} aria-hidden="true" />
             )}
           </button>
         </CustomTooltip>
@@ -130,11 +134,12 @@ const CategoryRow = ({
       <CustomTooltip text="Eliminar">
         <button
           type="button"
-          className="btn btn-secondary d-inline-flex align-items-center justify-content-center rounded-circle"
           onClick={() => onDelete(category)}
+          className="btn btn-secondary d-inline-flex align-items-center justify-content-center rounded-circle"
           style={{ width: "40px", height: "40px", padding: 0 }}
+          aria-label={`Eliminar ${category.name}`}
         >
-          <Trash2 size={18} />
+          <Trash2 size={18} aria-hidden="true" />
         </button>
       </CustomTooltip>
     </td>
