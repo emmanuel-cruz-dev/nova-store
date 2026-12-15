@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Form, Button, InputGroup } from "react-bootstrap";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
+
 import { useLoginForm } from "../../hooks";
 
 function LoginForm() {
@@ -22,7 +23,7 @@ function LoginForm() {
         </Form.Label>
         <InputGroup hasValidation>
           <InputGroup.Text>
-            <Mail size={18} />
+            <Mail size={18} aria-hidden="true" />
           </InputGroup.Text>
           <Form.Control
             id="email"
@@ -44,7 +45,7 @@ function LoginForm() {
         </Form.Label>
         <InputGroup hasValidation>
           <InputGroup.Text>
-            <Lock size={18} />
+            <Lock size={18} aria-hidden="true" />
           </InputGroup.Text>
           <Form.Control
             id="password"
@@ -55,11 +56,20 @@ function LoginForm() {
             autoComplete="current-password"
           />
           <Button
+            type="button"
             variant="light"
             onClick={() => setShowPassword(!showPassword)}
+            aria-label={
+              showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+            }
+            aria-pressed={showPassword}
             tabIndex={-1}
           >
-            {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
+            {showPassword ? (
+              <Eye size={18} aria-hidden="true" />
+            ) : (
+              <EyeOff size={18} aria-hidden="true" />
+            )}
           </Button>
           <Form.Control.Feedback type="invalid">
             {errors.password?.message}
@@ -72,8 +82,8 @@ function LoginForm() {
         style={{ marginTop: "2rem" }}
       >
         <Button
-          variant="primary"
           type="submit"
+          variant="primary"
           className="px-5 py-2 flex-grow-1 flex-md-grow-0"
           style={{ borderRadius: "25px", fontWeight: "500" }}
           disabled={authLoading}
