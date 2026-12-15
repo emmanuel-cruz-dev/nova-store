@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Eye, EyeOff, User, Mail, Lock, Image } from "lucide-react";
 import { Form, Button, InputGroup } from "react-bootstrap";
+import { Eye, EyeOff, User, Mail, Lock, Image } from "lucide-react";
+
 import { useRegisterForm } from "../../hooks";
 
 function RegisterForm() {
@@ -26,7 +27,7 @@ function RegisterForm() {
             </Form.Label>
             <InputGroup hasValidation>
               <InputGroup.Text>
-                <User size={18} />
+                <User size={18} aria-hidden="true" />
               </InputGroup.Text>
               <Form.Control
                 type="text"
@@ -49,7 +50,7 @@ function RegisterForm() {
             </Form.Label>
             <InputGroup hasValidation>
               <InputGroup.Text>
-                <User size={18} />
+                <User size={18} aria-hidden="true" />
               </InputGroup.Text>
               <Form.Control
                 type="text"
@@ -72,7 +73,7 @@ function RegisterForm() {
         </Form.Label>
         <InputGroup hasValidation>
           <InputGroup.Text>
-            <Mail size={18} />
+            <Mail size={18} aria-hidden="true" />
           </InputGroup.Text>
           <Form.Control
             type="email"
@@ -93,7 +94,7 @@ function RegisterForm() {
         </Form.Label>
         <InputGroup hasValidation>
           <InputGroup.Text>
-            <Lock size={18} />
+            <Lock size={18} aria-hidden="true" />
           </InputGroup.Text>
           <Form.Control
             type={showPassword ? "text" : "password"}
@@ -103,11 +104,20 @@ function RegisterForm() {
             autoComplete="new-password"
           />
           <Button
+            type="button"
             variant="light"
             onClick={() => setShowPassword(!showPassword)}
+            aria-label={
+              showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+            }
+            aria-pressed={showPassword}
             tabIndex={-1}
           >
-            {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
+            {showPassword ? (
+              <Eye size={18} aria-hidden="true" />
+            ) : (
+              <EyeOff size={18} aria-hidden="true" />
+            )}
           </Button>
           <Form.Control.Feedback type="invalid">
             {errors.password?.message}
@@ -121,7 +131,7 @@ function RegisterForm() {
         </Form.Label>
         <InputGroup hasValidation>
           <InputGroup.Text>
-            <Lock size={18} />
+            <Lock size={18} aria-hidden="true" />
           </InputGroup.Text>
           <Form.Control
             type={showConfirmPassword ? "text" : "password"}
@@ -131,11 +141,20 @@ function RegisterForm() {
             autoComplete="new-password"
           />
           <Button
+            type="button"
             variant="light"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+            aria-label={
+              showConfirmPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+            }
+            aria-pressed={showConfirmPassword}
             tabIndex={-1}
           >
-            {showConfirmPassword ? <Eye size={18} /> : <EyeOff size={18} />}
+            {showConfirmPassword ? (
+              <Eye size={18} aria-hidden="true" />
+            ) : (
+              <EyeOff size={18} aria-hidden="true" />
+            )}
           </Button>
           <Form.Control.Feedback type="invalid">
             {errors.confirmPassword?.message}
@@ -149,7 +168,7 @@ function RegisterForm() {
         </Form.Label>
         <InputGroup hasValidation>
           <InputGroup.Text>
-            <Image size={18} />
+            <Image size={18} aria-hidden="true" />
           </InputGroup.Text>
           <Form.Control
             type="url"
