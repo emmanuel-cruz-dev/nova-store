@@ -103,3 +103,6 @@ export { default as UserTableWrapper } from "./user/UserTableWrapper";
 export { default as UserRow } from "./user/UserRow";
 export { default as BulkUserActionsToolbar } from "./user/BulkUserActionsToolbar";
 export { RoleChangeModal } from "./user/RoleChangeModal";
+
+export { ContactForm } from "./contact/ContactForm";
+export { ContactInfo } from "./contact/ContactInfo";
