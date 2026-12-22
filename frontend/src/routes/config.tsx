@@ -6,6 +6,7 @@ const Login = lazy(() => import("../pages/Login"));
 const Register = lazy(() => import("../pages/Register"));
 const Products = lazy(() => import("../pages/Products"));
 const Product = lazy(() => import("../pages/Product"));
+const Contact = lazy(() => import("../pages/Contact"));
 
 const Cart = lazy(() => import("../pages/Cart"));
 const Account = lazy(() => import("../pages/Account"));
@@ -16,6 +17,7 @@ export const publicRoutes = [
   { path: "/", element: <Home /> },
   { path: "/products", element: <Products /> },
   { path: "/product/:id", element: <Product /> },
+  { path: "/contact", element: <Contact /> },
   {
     path: "/login",
     element: <Login />,
