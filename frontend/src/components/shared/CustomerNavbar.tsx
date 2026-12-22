@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Navbar, Nav } from "react-bootstrap";
 import { ShoppingCart } from "lucide-react";
+
 import { useAuthStore } from "../../stores";
 import { useCart } from "../../hooks";
 import { CustomTooltip } from "../index";
@@ -53,6 +54,9 @@ function CustomerNavbar() {
           </Nav.Link>
           <Nav.Link as={Link} to="/products" aria-label="Productos">
             Productos
+          </Nav.Link>
+          <Nav.Link as={Link} to="/contact" aria-label="Contacto">
+            Contacto
           </Nav.Link>
 
           {isAuthenticated && (
