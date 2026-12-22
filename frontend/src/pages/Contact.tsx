@@ -11,7 +11,6 @@ function Contact() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="mb-5"
-        style={{ maxWidth: 640 }}
       >
         <h1 className="display-6 fw-bold mb-3 custom__text-primary">
           Contacto
