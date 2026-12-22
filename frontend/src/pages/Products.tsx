@@ -140,7 +140,7 @@ function Products() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <h1 className="display-6 fw-semibold custom__text-primary">
+              <h1 className="display-6 fw-bold custom__text-primary">
                 {categoryName}
               </h1>
             </motion.header>
