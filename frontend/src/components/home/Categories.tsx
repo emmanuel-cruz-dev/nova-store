@@ -19,7 +19,7 @@ function Categories({
     .slice(0, maxCategories || categories.length);
 
   return (
-    <section className="py-5 bg-white p-4 p-md-0 p-md-5" id="categories">
+    <section className="py-5 bg-white" id="categories">
       <Container>
         <HomeSectionHeader
           eyebrow={eyebrow}
@@ -30,16 +30,10 @@ function Categories({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          style={{ marginTop: "-2.75rem" }}
         >
-          <Row>
+          <Row className="g-4">
             {displayCategories.map((category, index) => (
-              <Col
-                key={category.id}
-                md={getColSize(displayCategories)}
-                sm={6}
-                className="g-4 g-md-5"
-              >
+              <Col key={category.id} md={getColSize(displayCategories)} sm={6}>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
