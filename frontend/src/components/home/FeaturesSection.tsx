@@ -1,5 +1,6 @@
 import { Container, Row, Col } from "react-bootstrap";
 import { motion } from "motion/react";
+
 import { useVisibleFeatures } from "../../hooks";
 import HomeSectionHeader from "./HomeSectionHeader";
 import { features } from "../../constants";
@@ -13,72 +14,49 @@ function FeaturesSection() {
         eyebrow="Beneficios que marcan la diferencia"
         heading="Comprá fácil, rápido y seguro"
       />
-      <Container className="py-0 py-lg-5">
-        <Row className="g-4">
+      <Container className="py-4 py-lg-5">
+        <Row className="g-4 justify-content-center">
           {visibleFeatures.map((feature, index) => (
-            <Col
-              key={feature.id}
-              xs={12}
-              sm={6}
-              md={4}
-              lg
-              className="text-center"
-            >
+            <Col key={feature.id} xs={12} sm={6} md={4} lg className="d-flex">
               <motion.div
-                className="d-flex flex-column align-items-center py-2"
-                initial={{ opacity: 0, y: 30 }}
+                className="feature-card w-100 d-flex flex-column align-items-center text-center p-4 rounded"
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: 0.25 }}
                 transition={{
-                  duration: 0.5,
-                  delay: index * 0.1,
+                  duration: 0.45,
+                  delay: index * 0.08,
                   ease: "easeOut",
                 }}
+                style={{
+                  backgroundColor: "#f8f9fa",
+                  border: "1px solid #e9ecef",
+                  transition: "box-shadow 0.25s ease, border-color 0.25s ease",
+                }}
               >
-                <motion.figure
-                  className="mb-3"
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.4,
-                    delay: index * 0.1 + 0.2,
-                    ease: "easeOut",
-                  }}
-                  whileHover={{
-                    scale: 1.1,
-                    transition: { duration: 0.3 },
+                <div
+                  className="d-flex align-items-center justify-content-center rounded-circle mb-3 bg-white shadow-sm"
+                  style={{
+                    width: "60px",
+                    height: "60px",
                   }}
                 >
                   <feature.icon />
-                </motion.figure>
+                </div>
 
-                <motion.h2
+                <h3
                   className="fw-bold mb-2 custom__text-primary"
-                  style={{ fontSize: "1.3rem" }}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.4,
-                    delay: index * 0.1 + 0.3,
-                  }}
+                  style={{ fontSize: "1.125rem", letterSpacing: "-0.01em" }}
                 >
                   {feature.title}
-                </motion.h2>
+                </h3>
 
-                <motion.p
+                <p
                   className="custom__text-muted mb-0"
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.4,
-                    delay: index * 0.1 + 0.4,
-                  }}
+                  style={{ fontSize: "0.95rem", lineHeight: "1.5" }}
                 >
                   {feature.subtitle}
-                </motion.p>
+                </p>
               </motion.div>
             </Col>
           ))}
