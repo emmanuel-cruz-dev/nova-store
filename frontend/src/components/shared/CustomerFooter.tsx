@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Container, Row, Col } from "react-bootstrap";
 import { Phone, Clock, Building, Mail } from "lucide-react";
 
@@ -69,7 +70,40 @@ function CustomerFooter() {
           </ul>
         </Col>
 
-        <Col md={6} lg={4} xl={2} className="d-none d-md-block">
+        <Col xs={12} md={6} lg={2} xl={2}>
+          <p className="fw-bold mb-3">Navegación</p>
+          <ul className="list-unstyled mb-0">
+            <li className="mb-2">
+              <Link
+                to="/"
+                className="fw-medium d-flex align-items-center gap-2"
+              >
+                <span className="text-primary">•</span>
+                <small className="text-white">Inicio</small>
+              </Link>
+            </li>
+            <li className="mb-2">
+              <Link
+                to="/products"
+                className="fw-medium d-flex align-items-center gap-2"
+              >
+                <span className="text-primary">•</span>
+                <small className="text-white">Productos</small>
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/contact"
+                className="fw-medium d-flex align-items-center gap-2"
+              >
+                <span className="text-primary">•</span>
+                <small className="text-white">Contacto</small>
+              </Link>
+            </li>
+          </ul>
+        </Col>
+
+        <Col md={6} lg={3} xl={2} className="d-none d-md-block">
           <p className="fw-bold mb-3">Atención al cliente</p>
           <div className="d-flex align-items-center mb-3">
             <Phone
@@ -96,7 +130,7 @@ function CustomerFooter() {
           </div>
         </Col>
 
-        <Col lg={4} xl={2} className="d-none d-lg-block">
+        <Col md={6} lg={3} xl={2} className="d-none d-md-block">
           <p className="fw-bold mb-3">Venta telefónica</p>
           <div className="d-flex align-items-center mb-3">
             <Phone
@@ -122,7 +156,7 @@ function CustomerFooter() {
           </div>
         </Col>
 
-        <Col xl={2} className="d-none d-xl-block">
+        <Col xl={3} className="d-none d-xl-block">
           <p className="fw-bold mb-3">Servicios a empresas</p>
           <div className="d-flex align-items-center mb-3">
             <Building
@@ -147,22 +181,6 @@ function CustomerFooter() {
             </div>
           </div>
         </Col>
-
-        <Col xl={3} className="d-none d-xl-block">
-          <p className="fw-bold mb-3">Medios de pago</p>
-          <div className="small mb-3">
-            <div className="fw-medium">Aceptamos todas las tarjetas</div>
-            <div className="custom__text-bg-dark">
-              Crédito, Débito y Transferencias
-            </div>
-          </div>
-          <div className="small">
-            <div className="fw-medium">Financiación disponible</div>
-            <div className="custom__text-bg-dark">
-              Hasta 12 cuotas sin interés
-            </div>
-          </div>
-        </Col>
       </Row>
 
       <hr
@@ -172,8 +190,7 @@ function CustomerFooter() {
 
       <Row>
         <p className="mb-1 small fw-semibold">
-          Copyright © 2025 NovaStore. Todos los derechos reservados.
-          Desarrollado por{" "}
+          Copyright © 2025 NovaStore. Desarrollado por{" "}
           <a
             href="https://emmanuel-cruz-dev.vercel.app/"
             target="_blank"
@@ -187,8 +204,8 @@ function CustomerFooter() {
           .
         </p>
         <p className="mb-0 small custom__text-bg-dark">
-          Las imágenes son meramente ilustrativas; los precios y stock pueden
-          variar sin previo aviso.
+          Proyecto desarrollado con fines educativos. Las funcionalidades y
+          datos de la tienda tienen fines ilustrativos.
         </p>
       </Row>
     </Container>
