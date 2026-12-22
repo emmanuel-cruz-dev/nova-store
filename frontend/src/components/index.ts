@@ -81,6 +81,7 @@ export { default as CustomerFooter } from "./shared/CustomerFooter";
 export { default as AdminNavbar } from "./shared/AdminNavbar";
 export { default as CustomerNavbar } from "./shared/CustomerNavbar";
 export { default as SEO } from "./shared/SEO";
+export { LayoutGuide } from "./shared/LayoutGuide";
 
 export { default as AdminOrdersTable } from "./user/AdminOrdersTable";
 export { default as EmptySection } from "./user/EmptySection";
