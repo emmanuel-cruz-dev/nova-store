@@ -1,5 +1,5 @@
-import { Mail, Clock, MapPin } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { motion } from "motion/react";
+import { Mail, Clock, MapPin, type LucideIcon } from "lucide-react";
 
 import { CONTACT_INFO } from "../../constants";
 
@@ -27,7 +27,13 @@ const info: InfoItem[] = [
 
 export function ContactInfo() {
   return (
-    <article className="d-flex flex-column gap-4">
+    <motion.article
+      initial={{ opacity: 0, x: -30 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className="d-flex flex-column gap-4"
+    >
       <header>
         <h2 className="h4 fw-bold mb-2 custom__text-primary">Hablemos</h2>
         <p className="text-body-secondary mb-0">
@@ -62,6 +68,6 @@ export function ContactInfo() {
           </li>
         ))}
       </ul>
-    </article>
+    </motion.article>
   );
 }
