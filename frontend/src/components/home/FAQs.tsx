@@ -1,5 +1,6 @@
 import { Accordion, Container, Row, Col } from "react-bootstrap";
 import { motion } from "motion/react";
+
 import Logo from "../../assets/logos/nova-store-logo.avif";
 import HomeSectionHeader from "./HomeSectionHeader";
 import { faqs } from "../../data/faqs";
@@ -12,8 +13,8 @@ function FAQs() {
         eyebrow="Todo lo que necesitás saber"
         heading="Respondemos tus preguntas"
       />
-      <Row className="justify-content-center align-items-center">
-        <Col lg={7} md={12} className="mb-4 mb-lg-0">
+      <Row className="justify-content-center align-items-center g-5">
+        <Col lg={8} md={12} className="mb-4 mb-lg-0">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -70,7 +71,7 @@ function FAQs() {
               transition={{ duration: 0.5, delay: 0.4 }}
             >
               <small
-                className="custom__text-muted"
+                className="custom__text-muted fw-semibold"
                 style={{ fontStyle: "italic" }}
               >
                 Una experiencia de compra simple, rápida y pensada para vos.
