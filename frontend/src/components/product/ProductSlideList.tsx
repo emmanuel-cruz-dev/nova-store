@@ -27,7 +27,10 @@ function ProductSlideList({
     <Container
       className="py-5"
       id="product-slide-list"
-      style={{ backgroundColor: "#f8f9fa", scrollMarginTop: "3.5rem" }}
+      style={{
+        backgroundColor: "#f8f9fa",
+        scrollMarginTop: "3.5rem",
+      }}
     >
       <HomeSectionHeader
         eyebrow={eyebrow || "Selección especial"}
@@ -35,12 +38,12 @@ function ProductSlideList({
       />
 
       {error && (
-        <Container className="d-flex justify-content-center fs-5">
+        <div className="d-flex justify-content-center fs-5">
           <ErrorMessage
             message="Error al cargar productos"
             onRetry={handleRetry}
           />
-        </Container>
+        </div>
       )}
 
       {isEmpty && (
@@ -72,7 +75,7 @@ function ProductSlideList({
         >
           <Swiper
             modules={[Navigation, Pagination, Autoplay]}
-            spaceBetween={26}
+            spaceBetween={24}
             slidesPerView={1}
             navigation
             pagination={{ clickable: true }}
@@ -83,7 +86,11 @@ function ProductSlideList({
               768: { slidesPerView: 2 },
               992: { slidesPerView: 3 },
             }}
-            style={{ paddingBottom: "3.5rem", paddingInline: "1rem" }}
+            style={{
+              paddingBottom: "3.5rem",
+              paddingInline: "12px",
+              marginInline: "-12px",
+            }}
           >
             {loading
               ? Array.from({ length: 6 }).map((_, index) => (
