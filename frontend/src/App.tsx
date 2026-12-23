@@ -1,8 +1,9 @@
 import { BrowserRouter as Router } from "react-router-dom";
+
 import { NavigationBar, Footer } from "./layouts";
 import { AppRouter } from "./routes";
 import { ScrollToTop } from "./utils";
-import { ProgressBar, ScrollToTopButton } from "./components";
+import { LayoutGuide, ProgressBar, ScrollToTopButton } from "./components";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         </main>
         <Footer />
       </div>
+      {import.meta.env.DEV && <LayoutGuide />}
       <ScrollToTopButton />
       <ScrollToTop />
     </Router>
